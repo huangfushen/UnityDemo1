@@ -5,30 +5,34 @@ namespace MergeDefense
 {
     public sealed partial class BattleHud
     {
-        private static readonly Color Background = Hex(0x09121C);
-        private static readonly Color PanelFrame = Hex(0x293C4A);
-        private static readonly Color PanelFill = Hex(0x101D29);
-        private static readonly Color Tile = Hex(0x142532);
-        private static readonly Color Grid = Hex(0x304858);
-        private static readonly Color Occupied = Hex(0x1A303D);
-        private static readonly Color Coverage = Hex(0x193C3E);
-        private static readonly Color MoveTile = Hex(0x1B3546);
-        private static readonly Color MergeTile = Hex(0x3B342B);
-        private static readonly Color Selected = Hex(0x20504B);
-        private static readonly Color Ink = Hex(0xE9F4EF);
-        private static readonly Color Soft = Hex(0xA7BFC9);
-        private static readonly Color Muted = Hex(0x7A9BA8);
-        private static readonly Color Mint = Hex(0x78E6BD);
-        private static readonly Color Sky = Hex(0x8DCCFF);
-        private static readonly Color Amber = Hex(0xFFE097);
-        private static readonly Color Coral = Hex(0xFF8C82);
-        private static readonly Color Rose = Hex(0xFFA8C5);
-        private static readonly Color Orange = Hex(0xFFAA77);
+        private static readonly Color Background = Hex(0x526B3A);
+        private static readonly Color PanelFrame = Hex(0x493E39);
+        private static readonly Color PanelFill = Hex(0x79513A);
+        private static readonly Color Tile = Hex(0xD8C397);
+        private static readonly Color Grid = Hex(0x8B765B);
+        private static readonly Color Occupied = Hex(0xF2E4BC);
+        private static readonly Color Coverage = Hex(0xE8B94F);
+        private static readonly Color MoveTile = Hex(0x79C8EF);
+        private static readonly Color MergeTile = Hex(0xF2D477);
+        private static readonly Color Selected = Hex(0xF6DE9A);
+        private static readonly Color Ink = Hex(0x493E39);
+        private static readonly Color Soft = Hex(0xF2E4BC);
+        private static readonly Color Muted = Hex(0xD8C397);
+        private static readonly Color Mint = Hex(0x526B3A);
+        private static readonly Color Sky = Hex(0x4C9BB8);
+        private static readonly Color Amber = Hex(0xE8B94F);
+        private static readonly Color Coral = Hex(0xD94F4B);
+        private static readonly Color Rose = Hex(0xC87B4C);
+        private static readonly Color Orange = Hex(0xEA783C);
 
-        private static readonly Vector2 ReferenceSize = new(1440, 900);
-        private const float TileX = 110, TilePitch = 138, TileWidth = 128;
-        private const float EnemyTop = 224, EnemyPitch = 75, EnemyHeight = 67;
-        private const float TowerTop = 580, TowerPitch = 87, TowerHeight = 78;
+        private static readonly Vector2 ReferenceSize = new(1600, 900);
+        private static readonly float[] TowerLaneCentersNormalized = { 0.233f, 0.335f, 0.446f, 0.556f, 0.669f, 0.772f };
+        private static readonly float[] EnemyEntryCentersNormalized = { 0.278f, 0.368f, 0.458f, 0.547f, 0.634f, 0.721f };
+        private static readonly float[] EnemyCentersNormalized = { 0.255f, 0.345f, 0.435f, 0.525f };
+        private static readonly float[] TowerCentersNormalized = { 0.604f, 0.723f };
+        private const float WallCenterNormalized = 0.776f;
+        private const float LaneHeight = 54f;
+        private const float TowerHeight = 74f;
         private const TextAnchor Left = TextAnchor.MiddleLeft;
         private const TextAnchor Center = TextAnchor.MiddleCenter;
         private const TextAnchor Right = TextAnchor.MiddleRight;
@@ -40,110 +44,152 @@ namespace MergeDefense
             canvasObject.transform.SetParent(transform, false);
             var canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
             var scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = ReferenceSize;
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0f;
+            scaler.referencePixelsPerUnit = 100f;
 
-            var canvasRect = (RectTransform)canvasObject.transform;
-            var backdrop = RectNode(canvasRect, "Backdrop", default);
-            Stretch(backdrop);
-            Picture(backdrop, Background);
-            var cancelSurface = ButtonFor(Picture(backdrop, Color.clear, name: "DeselectSurface"), battle.CancelSelection,
-                animate: false);
-            Stretch(cancelSurface.GetComponent<RectTransform>());
+            RectTransform canvasRect = (RectTransform)canvasObject.transform;
+            RawImage backdrop = Art(canvasRect, "MeadowRelicsBackground", default);
+            Stretch(backdrop.rectTransform);
+            backdrop.texture = battlefieldTexture;
+            if (battlefieldTexture != null)
+                backdrop.uvRect = CenterCrop(Screen.width / Mathf.Max(1f, Screen.height), battlefieldTexture);
+            else
+                backdrop.color = Background;
 
-            layout = RectNode(canvasRect, "BattleLayout", default);
+            layout = RectNode(canvasRect, "BattleOverlay", default);
             layout.anchorMin = layout.anchorMax = layout.pivot = new Vector2(0.5f, 0.5f);
             layout.sizeDelta = ReferenceSize;
             layout.anchoredPosition = Vector2.zero;
+
+            Button deselectSurface = ButtonFor(Picture(RectNode(layout, "DeselectSurface", default), Color.clear),
+                battle.CancelSelection, animate: false);
+            Stretch(deselectSurface.GetComponent<RectTransform>());
+
             BuildHeader();
             BuildBattlefield();
-            BuildSidebar();
+            BuildCommandTray();
             BuildResult();
             BuildAudio();
         }
 
         private void BuildHeader()
         {
-            Panel(layout, "BattleHeader", new Rect(48, 31, 1344, 96));
-            Plate(layout, "TitleAccent", new Rect(72, 54, 3, 49), Mint);
-            Label(layout, "Title", new Rect(89, 43, 385, 48), "合成防线", 40, Ink, bold: true);
-            Label(layout, "LevelName", new Rect(91, 91, 360, 25), "首关   /   六列防守", 17, Soft);
-            Plate(layout, "HealthDivider", new Rect(866, 51, 1, 56), Grid);
-            Plate(layout, "RoundDivider", new Rect(1122, 51, 1, 56), Grid);
-            Plate(layout, "WaveDivider", new Rect(1250, 51, 1, 56), Grid);
-            Label(layout, "BaseLabel", new Rect(887, 52, 133, 25), "基地生命", 17, Soft);
-            healthLabel = Label(layout, "BaseHealth", new Rect(1004, 47, 91, 34), "6 / 6", 24, Ink, Right, true);
+            Plate(layout, "LeftHeartPlaque", new Rect(28, 21, 318, 78), PanelFrame, tiled: true);
+            Plate(layout, "LeftHeartInset", new Rect(32, 25, 310, 70), Fade(PanelFill, 0.92f), tiled: true);
+            Label(layout, "Title", new Rect(48, 27, 185, 31), "合成防线", 26, Soft, bold: true);
+            Label(layout, "LevelName", new Rect(50, 57, 181, 21), "林地遗迹", 13, Muted);
+            healthLabel = Label(layout, "BaseHealth", new Rect(238, 34, 91, 29), "6 / 6", 20, Soft, Center, true);
             healthPips = new Image[6];
+            healthHearts = new Text[6];
             for (int i = 0; i < healthPips.Length; i++)
-                healthPips[i] = Plate(layout, $"BaseHealthPip{i + 1}", new Rect(888 + i * 35, 91, 29, 6), Mint, tiled: true);
-            Label(layout, "RoundHeading", new Rect(1143, 50, 85, 23), "回合", 16, Soft, Center);
-            turnLabel = Label(layout, "CurrentTurn", new Rect(1143, 72, 85, 37), "01", 28, Ink, Center, true);
-            Label(layout, "WaveHeading", new Rect(1266, 50, 108, 23), "波次", 16, Soft, Center);
-            waveLabel = Label(layout, "CurrentWave", new Rect(1266, 72, 108, 37), "1 / 3", 28, Ink, Center, true);
+                healthPips[i] = Plate(layout, $"BaseHeart{i + 1}", new Rect(240 + i * 14, 69, 12, 13), PanelFrame);
+            for (int i = 0; i < healthPips.Length; i++)
+                healthHearts[i] = Label(healthPips[i].rectTransform, "Heart", new Rect(0, -1, 12, 15), "♥", 13, Coral, Center, true);
+
+            Plate(layout, "ProgressPlaque", new Rect(686, 18, 229, 83), PanelFrame, tiled: true);
+            Plate(layout, "ProgressInset", new Rect(690, 22, 221, 75), Fade(PanelFill, 0.91f), tiled: true);
+            Label(layout, "CurrentTurnCaption", new Rect(705, 30, 78, 18), "回合", 13, Muted, Center, true);
+            turnLabel = Label(layout, "CurrentTurn", new Rect(705, 48, 78, 35), "01", 28, Soft, Center, true);
+            Plate(layout, "HeaderDivider1", new Rect(790, 33, 2, 47), Hex(0x8B765B));
+
+            Label(layout, "WaveCaption", new Rect(807, 29, 94, 18), "波次", 13, Muted, Center, true);
+            waveLabel = Label(layout, "CurrentWave", new Rect(807, 48, 94, 27), "1 / 3", 20, Soft, Center, true);
+            wavePips = new Image[3];
+            for (int i = 0; i < wavePips.Length; i++)
+                wavePips[i] = Plate(layout, $"WaveSegment{i + 1}", new Rect(813 + i * 28, 80, 21, 5), Grid, tiled: true);
+
+            phasePlaque = Panel(layout, "PhasePlaque", new Rect(1370, 27, 194, 56));
+            phaseDot = Plate(phasePlaque, "PhaseDot", new Rect(16, 17, 11, 11), Amber, tiled: true);
+            phaseLabel = Label(phasePlaque, "BattlePhase", new Rect(37, 8, 140, 35), "布阵中", 16, Soft, bold: true);
+            nextTurnLabel = Label(layout, "ForecastTurn", new Rect(611, 34, 60, 27), "T02", 17, Soft, Center, true);
         }
 
         private void BuildBattlefield()
         {
-            RectTransform field = Panel(layout, "Battlefield", new Rect(48, 147, 910, 696));
-            Label(field, "BattlefieldName", new Rect(24, 11, 130, 34), "战场", 24, Ink, bold: true);
-            Label(field, "EnemyDirection", new Rect(551, 15, 335, 28), "敌军入口  ↓  基地方向", 16, Soft, Right);
-            Plate(layout, "FieldRule", new Rect(72, 193, 864, 1), Grid);
-
+            boardLayer = RectNode(layout, "RoadAndTowerInteractions", new Rect(0, 0, ReferenceSize.x, ReferenceSize.y));
             enemyTiles = new Image[BattleConfig.EnemyRows, BattleConfig.Columns];
             towerCells = new TowerCellView[BattleConfig.DefenderRows, BattleConfig.Columns];
             laneAlerts = new Image[BattleConfig.Columns];
-            for (int col = 0; col < BattleConfig.Columns; col++)
+            laneAlertLabels = new Text[BattleConfig.Columns];
+            nextColumns = new Image[BattleConfig.Columns];
+            nextNumbers = new Text[BattleConfig.Columns];
+            nextIcons = new RawImage[BattleConfig.Columns];
+            nextDetails = new Text[BattleConfig.Columns];
+
+            for (int column = 0; column < BattleConfig.Columns; column++)
             {
-                float x = TileX + col * TilePitch;
-                Label(layout, $"Lane{col + 1}", new Rect(x, 195, TileWidth, 28), (col + 1).ToString("00"), 16, Soft, Center);
+                float centerX = TowerLaneCenter(column);
+                float laneWidth = LaneWidth(column);
+                float entryX = EnemyEntryCentersNormalized[column] * ReferenceSize.x;
+                Label(layout, $"LaneNumber{column + 1}",
+                    new Rect(centerX - 21, 192, 42, 18), $"{column + 1}", 12, Soft, Center, true);
+                float flagWidth = Mathf.Clamp(laneWidth * 0.82f, 78f, 124f);
+                var flag = Plate(layout, $"ForecastFlag{column + 1}",
+                    new Rect(entryX - flagWidth * 0.5f, 151, flagWidth, 30), Fade(PanelFrame, 0.84f), tiled: true);
+                nextColumns[column] = flag;
+                nextIcons[column] = Art(layout, $"ForecastIcon{column + 1}",
+                    new Rect(entryX - flagWidth * 0.5f + 4, 153, 26, 26));
+                nextDetails[column] = Label(layout, $"ForecastDetail{column + 1}",
+                    new Rect(entryX - flagWidth * 0.5f + 31, 153, flagWidth - 52, 23), "—", 12, Soft, Center, true);
+                nextNumbers[column] = Label(layout, $"ForecastCount{column + 1}",
+                    new Rect(entryX + flagWidth * 0.5f - 24, 153, 18, 22), "", 12, Amber, Center, true);
+
                 for (int row = 0; row < BattleConfig.EnemyRows; row++)
                 {
-                    Rect rect = EnemyRect(row, col);
-                    Plate(layout, $"EnemyCell{row + 1}-{col + 1}", rect, Grid, tiled: true);
-                    enemyTiles[row, col] = Plate(layout, $"EnemySurface{row + 1}-{col + 1}",
-                        Inset(rect, 1), EnemyTile(row, col), tiled: true);
+                    Rect roadRect = EnemyRect(row, column);
+                    var tint = Picture(RectNode(boardLayer, $"RoadTargetE{row + 1}C{column + 1}", roadRect),
+                        Color.clear, tileShape);
+                    tint.raycastTarget = false;
+                    enemyTiles[row, column] = tint;
                 }
-                laneAlerts[col] = Plate(layout, $"LaneAlert{col + 1}", new Rect(x, 530, TileWidth, 4), Grid, tiled: true);
+
+                Rect wallWarning = new(centerX - laneWidth * 0.46f,
+                    WallCenterNormalized * ReferenceSize.y - 10, laneWidth * 0.92f, 20);
+                laneAlerts[column] = Plate(boardLayer, $"BreachWarning{column + 1}", wallWarning,
+                    new Color(0.30f, 0.16f, 0.13f, 0.34f), tiled: true);
+                laneAlertLabels[column] = Label(boardLayer, $"BreachWarningText{column + 1}", wallWarning,
+                    "", 13, Soft, Center, true);
+
                 for (int row = 0; row < BattleConfig.DefenderRows; row++)
-                    towerCells[row, col] = BuildTower(row, col);
+                    towerCells[row, column] = BuildTower(row, column);
             }
 
             for (int row = 0; row < BattleConfig.EnemyRows; row++)
-                Label(layout, $"EnemyRow{row + 1}", new Rect(65, EnemyTop + row * EnemyPitch, 37, EnemyHeight),
-                    $"E{row + 1}", 16, row == 3 ? Coral : Muted, Center, true);
+            {
+                float centerY = EnemyCentersNormalized[row] * ReferenceSize.y;
+                Label(layout, $"EnemyRow{row + 1}", new Rect(TowerLaneCenter(0) - LaneWidth(0) * 0.5f - 45,
+                    centerY - 11, 40, 22), $"E{row + 1}", 14, row == BattleConfig.EnemyRows - 1 ? Coral : Soft,
+                    Center, true);
+            }
             for (int row = 0; row < BattleConfig.DefenderRows; row++)
-                Label(layout, $"TowerRow{row + 1}", new Rect(65, TowerTop + row * TowerPitch, 37, TowerHeight),
-                    $"D{row + 1}", 16, Mint, Center, true);
-
-            Plate(layout, "DefensiveLine", new Rect(110, 544, 818, 25), Hex(0x203940), tiled: true);
-            Label(layout, "DefensiveLineLabel", new Rect(124, 544, 146, 25), "防线", 15, Mint, bold: true);
-            Label(layout, "BreachLegend", new Rect(495, 544, 419, 25), "红色预警  ·  下次推进可突破", 14, Soft, Right);
-
-            Plate(layout, "LegendLine", new Rect(72, 772, 864, 1), Grid);
-            Label(layout, "DefenseLegend", new Rect(73, 782, 90, 40), "普攻覆盖", 17, Ink, bold: true);
-            Label(layout, "CrossbowLegend", new Rect(186, 782, 163, 40), "弩塔  本列", 17, Mint);
-            Label(layout, "FireLegend", new Rect(363, 782, 197, 40), "火塔  左右各 1 列", 17, Amber);
-            Label(layout, "LightningLegend", new Rect(551, 782, 197, 40), "雷塔  左右各 2 列", 17, Sky);
-            Label(layout, "SpeedLegend", new Rect(750, 782, 181, 40), ">>2  快袭推进两格", 15, Soft, Right);
+            {
+                float centerY = TowerCentersNormalized[row] * ReferenceSize.y;
+                Label(layout, $"TowerRow{row + 1}", new Rect(TowerLaneCenter(0) - LaneWidth(0) * 0.5f - 45,
+                    centerY - 12, 40, 24), $"D{row + 1}", 14, Amber, Center, true);
+            }
 
             enemyLayer = RectNode(layout, "EnemyUnits", new Rect(0, 0, ReferenceSize.x, ReferenceSize.y));
             effectLayer = RectNode(layout, "CombatEffects", new Rect(0, 0, ReferenceSize.x, ReferenceSize.y));
         }
 
-        private TowerCellView BuildTower(int row, int col)
+        private TowerCellView BuildTower(int row, int column)
         {
-            Rect rect = TowerRect(row, col);
-            string coordinate = $"D{row + 1}-{col + 1}";
-            Image frame = Plate(layout, coordinate, rect, Grid, tiled: true);
-            var root = frame.rectTransform;
-            Image surface = Plate(root, "CellSurface", new Rect(2, 2, rect.width - 4, rect.height - 4), Tile, tiled: true);
-            Button button = ButtonFor(frame, () => battle.ClickCell(row, col));
+            Rect rect = TowerRect(row, column);
+            Image frame = Plate(boardLayer, $"TowerSlotD{row + 1}C{column + 1}", rect,
+                new Color(0.22f, 0.16f, 0.11f, 0.08f), tiled: true);
+            RectTransform root = frame.rectTransform;
+            var surface = Picture(RectNode(root, "SlotTint", new Rect(2, 2, rect.width - 4, rect.height - 4)),
+                new Color(0.91f, 0.79f, 0.56f, 0.05f), tileShape);
+            Button button = ButtonFor(frame, () => battle.ClickCell(row, column));
             button.targetGraphic = surface;
-            Text mark = Label(root, "TargetMark", new Rect(100, 4, 23, 22), "+", 18, Grid, Center, true);
+            Text mark = Label(root, "TargetMark", new Rect(rect.width - 24, 3, 20, 19), "", 14, Soft, Center, true);
             var unit = RectNode(root, "Tower", new Rect(0, 0, rect.width, rect.height));
-            var iconRect = new Rect(4, 4, 67, 67);
+            var iconRect = new Rect(3, 2, 58, 58);
             return new TowerCellView
             {
                 Button = button,
@@ -152,9 +198,9 @@ namespace MergeDefense
                 Mark = mark,
                 Unit = unit.gameObject,
                 Icon = Art(unit, "Icon", iconRect),
-                Symbol = Label(unit, "Symbol", iconRect, "", 29, Mint, Center, true),
-                Name = Label(unit, "TowerName", new Rect(70, 23, 54, 25), "", 18, Ink, Left, true),
-                Stars = Label(unit, "Stars", new Rect(70, 48, 54, 20), "", 17, Amber)
+                Symbol = Label(unit, "Symbol", iconRect, "", 24, Sky, Center, true),
+                Name = Label(unit, "TowerName", new Rect(63, 9, rect.width - 67, 22), "", 12, Soft, Left, true),
+                Stars = Label(unit, "Stars", new Rect(63, 33, rect.width - 67, 18), "", 12, Amber, Left, true)
             };
         }
 
@@ -162,87 +208,111 @@ namespace MergeDefense
         {
             var root = RectNode(enemyLayer, "Enemy", default);
             root.pivot = new Vector2(0.5f, 0.5f);
-            Image frame = Picture(root, Occupied, tileShape);
+            var frame = Picture(root, new Color(0.20f, 0.16f, 0.12f, 0.025f), tileShape);
             return new EnemyView
             {
                 Root = root,
                 Frame = frame,
                 Icon = Art(root, "Icon", default),
-                Symbol = Label(root, "Symbol", default, "", 22, Coral, Center, true),
-                Name = Label(root, "EnemyName", default, "", 15, Soft, Left, true),
-                Health = Label(root, "EnemyHealth", default, "", 20, Ink, Left, true),
-                Badge = Label(root, "Speed", default, "", 13, Rose, Center, true)
+                Symbol = Label(root, "Symbol", default, "", 18, Coral, Center, true),
+                Name = Label(root, "EnemyName", default, "", 13, Soft, Left, true),
+                Health = Label(root, "EnemyHealth", default, "", 13, Soft, Left, true),
+                Badge = Label(root, "Speed", default, "", 12, Coral, Center, true),
+                Danger = Label(root, "Danger", default, "", 13, Coral, Center, true)
             };
         }
 
-        private void BuildSidebar()
+        private void BuildCommandTray()
         {
-            RectTransform goal = Panel(layout, "Goal", new Rect(978, 147, 414, 121));
-            Label(goal, "GoalLabel", new Rect(21, 12, 211, 25), "当前目标", 17, Mint, bold: true);
-            phaseDot = Plate(goal, "PhaseDot", new Rect(293, 21, 8, 8), Mint, tiled: true);
-            phaseLabel = Label(goal, "BattlePhase", new Rect(310, 13, 85, 25), "", 16, Soft);
-            Label(goal, "Mission", new Rect(20, 38, 377, 39), "守住 3 波，保住基地", 27, Ink, bold: true);
-            wavePips = new Image[3];
-            for (int i = 0; i < wavePips.Length; i++)
-                wavePips[i] = Plate(goal, $"WavePip{i + 1}", new Rect(22 + i * 126, 95, 118, 6), Grid, tiled: true);
+            Plate(layout, "BottomCommandRail", new Rect(18, 790, 1564, 88), PanelFrame, tiled: true);
+            Plate(layout, "BottomWoodInset", new Rect(22, 794, 1556, 80), Fade(PanelFill, 0.97f), tiled: true);
 
-            RectTransform forecast = Panel(layout, "Forecast", new Rect(978, 284, 414, 147));
-            Label(forecast, "ForecastHeading", new Rect(21, 11, 211, 34), "下一回合来敌", 22, Ink, bold: true);
-            nextTurnLabel = Label(forecast, "ForecastTurn", new Rect(268, 12, 125, 32), "", 17, Soft, Right, true);
-            nextColumns = new Image[BattleConfig.Columns];
-            nextNumbers = new Text[BattleConfig.Columns];
-            for (int i = 0; i < nextColumns.Length; i++)
+            Label(layout, "RosterCaption", new Rect(34, 796, 135, 15), "出战塔", 11, Muted, bold: true);
+            for (int kind = 0; kind < 3; kind++)
             {
-                float x = 21 + i * 63;
-                Plate(forecast, $"ForecastLane{i + 1}", new Rect(x, 57, 57, 43), Grid, tiled: true);
-                nextColumns[i] = Plate(forecast, $"ForecastLaneSurface{i + 1}", new Rect(x + 1, 58, 55, 41), Tile, tiled: true);
-                nextNumbers[i] = Label(forecast, $"ForecastLaneNumber{i + 1}", new Rect(x, 57, 57, 43),
-                    $"{i + 1}", 18, Soft, Center, true);
+                float x = 44 + kind * 58;
+                var icon = Art(layout, $"RosterTowerIcon{kind}", new Rect(x, 812, 34, 34));
+                icon.texture = towerIcons[kind];
+                var symbol = Label(layout, $"RosterTowerSymbol{kind}", new Rect(x, 812, 34, 34), TowerSymbols[kind], 19,
+                    towerColors[kind], Center, true);
+                symbol.enabled = icon.texture == null;
+                Label(layout, $"RosterTowerName{kind}", new Rect(x - 4, 846, 46, 15), TowerNames[kind], 10, Soft, Center, true);
             }
-            incomingLabel = Label(forecast, "IncomingUnits", new Rect(21, 106, 373, 32), "", 17, Soft);
+            Plate(layout, "TrayDividerRoster", new Rect(225, 804, 2, 56), Grid);
 
-            RectTransform orders = Panel(layout, "Orders", new Rect(978, 447, 414, 209));
-            Label(orders, "OrdersHeading", new Rect(21, 12, 160, 34), "布阵指令", 22, Ink, bold: true);
-            cancelButton = ActionButton(orders, "CancelButton", new Rect(301, 15, 93, 30), "取消选择", Grid, Soft,
-                battle.CancelSelection, 15);
-            var summon = Plate(orders, "SummonButton", new Rect(21, 59, 246, 62), Mint, tiled: true);
+            var summon = Plate(layout, "SummonButton", new Rect(247, 805, 224, 57), Mint, tiled: true);
             summonButton = ButtonFor(summon, battle.ClickSummon);
-            var iconRect = new Rect(8, 4, 53, 53);
-            summonIcon = Art(summon.rectTransform, "SummonIcon", iconRect);
-            summonSymbol = Label(summon.rectTransform, "SummonSymbol", iconRect, "", 23, Background, Center, true);
-            summonLabel = Label(summon.rectTransform, "SummonPreview", new Rect(62, 2, 182, 57), "", 23, Background, Left, true);
-            waitButton = ActionButton(orders, "WaitButton", new Rect(278, 59, 115, 62), "等待", Grid, Ink,
-                battle.ClickWait, 21);
-            orderLabel = Label(orders, "OrderHelp", new Rect(21, 131, 373, 31), "", 17, Ink);
-            Label(orders, "RoundOrder", new Rect(21, 166, 373, 28), "每次行动后，塔先攻击，敌人再推进", 16, Soft);
+            summonIcon = Art(summon.rectTransform, "SummonIcon", new Rect(5, 5, 45, 45));
+            summonSymbol = Label(summon.rectTransform, "SummonSymbol", new Rect(5, 5, 45, 45), "", 23, Soft, Center, true);
+            summonLabel = Label(summon.rectTransform, "SummonPreview", new Rect(54, 4, 163, 48), "", 16, Soft, Left, true);
 
-            RectTransform report = Panel(layout, "CombatReport", new Rect(978, 672, 414, 171));
-            Label(report, "ReportHeading", new Rect(21, 12, 211, 32), "战斗记录", 22, Ink, bold: true);
-            soundLabel = ActionButton(report, "SoundButton", new Rect(303, 14, 89, 29), "音效开", Tile, Soft,
-                ToggleSound, 15).GetComponentInChildren<Text>();
-            phaseSegments = new[]
-            {
-                BuildStage(report, 21, "行动"), BuildStage(report, 115, "攻击"),
-                BuildStage(report, 209, "推进"), BuildStage(report, 303, "突破")
-            };
-            feedbackLabel = Label(report, "BattleFeedback", new Rect(21, 96, 369, 54), "", 17, Soft);
-            feedbackLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
-            feedbackLabel.alignment = TextAnchor.UpperLeft;
+            feedbackLabel = Label(layout, "BattleFeedback", new Rect(498, 799, 414, 19), "", 12, Soft, Left, true);
+            selectedTowerLabel = Label(layout, "SelectedTowerInfo", new Rect(498, 819, 414, 18), "", 12, Soft, Left, true);
+            orderLabel = Label(layout, "OrderHelp", new Rect(498, 838, 414, 18), "", 11, Muted, Left);
+            phaseSegments = new Image[4];
+            phaseSegments[0] = BuildStage(layout, 950, "行动");
+            phaseSegments[1] = BuildStage(layout, 1040, "攻击");
+            phaseSegments[2] = BuildStage(layout, 1130, "推进");
+            phaseSegments[3] = BuildStage(layout, 1220, "突破");
+
+            soundButton = ActionButton(layout, "SoundButton", new Rect(950, 798, 63, 29), "音效", PanelFill, Soft,
+                ToggleSound, 12);
+            soundLabel = soundButton.GetComponentInChildren<Text>(true);
+            cancelButton = ActionButton(layout, "CancelButton", new Rect(1018, 798, 63, 29), "取消", PanelFill, Soft,
+                battle.CancelSelection, 12);
+            mergeButton = ActionButton(layout, "MergeButton", new Rect(1086, 798, 76, 29), "合成", Hex(0xA77931), Soft,
+                MergeSelectedTower, 13);
+            waitButton = ActionButton(layout, "WaitButton", new Rect(1167, 798, 76, 29), "等待", PanelFrame, Soft,
+                battle.ClickWait, 13);
+            Label(layout, "ActionCaption", new Rect(1255, 800, 275, 23), "一回合 · 一项行动", 13, Soft, Right, true);
         }
 
         private void BuildResult()
         {
             resultPanel = RectNode(layout, "BattleResult", new Rect(0, 0, ReferenceSize.x, ReferenceSize.y));
-            Image veil = Picture(resultPanel, Fade(Background, 0.82f));
+            Image veil = Picture(resultPanel, Fade(Hex(0x182014), 0.72f));
             veil.raycastTarget = true;
-            RectTransform sheet = Panel(resultPanel, "ResultSheet", new Rect(449, 294, 542, 312));
-            Plate(sheet, "ResultLine", new Rect(33, 29, 476, 3), Mint);
-            Label(sheet, "ResultHeading", new Rect(31, 50, 480, 27), "战斗结算", 19, Soft, Center);
-            resultTitle = Label(sheet, "ResultTitle", new Rect(25, 89, 492, 61), "", 45, Mint, Center, true);
-            resultSummary = Label(sheet, "ResultSummary", new Rect(23, 169, 496, 37), "", 20, Ink, Center);
-            ActionButton(sheet, "RestartButton", new Rect(148, 229, 246, 55), "再战一局", Mint, Background,
-                RestartBattle, 23);
+            Plate(resultPanel, "ResultPlaque", new Rect(530, 325, 540, 255), PanelFrame, tiled: true);
+            Plate(resultPanel, "ResultWood", new Rect(536, 331, 528, 243), PanelFill, tiled: true);
+            Label(resultPanel, "ResultHeading", new Rect(565, 352, 470, 28), "远征结算", 18, Muted, Center, true);
+            resultTitle = Label(resultPanel, "ResultTitle", new Rect(555, 390, 490, 60), "", 39, Soft, Center, true);
+            resultSummary = Label(resultPanel, "ResultSummary", new Rect(555, 452, 490, 34), "", 18, Soft, Center);
+            ActionButton(resultPanel, "RestartButton", new Rect(690, 514, 220, 48), "再战一局", Mint, Soft,
+                RestartBattle, 18);
             resultPanel.gameObject.SetActive(false);
+        }
+
+        private Image BuildStage(RectTransform parent, float x, string description)
+        {
+            Label(parent, description + "StageLabel", new Rect(x, 839, 78, 13), description, 10, Muted, Center, true);
+            return Plate(parent, description + "Stage", new Rect(x, 854, 78, 5), Tile, tiled: true);
+        }
+
+        private void MergeSelectedTower()
+        {
+            if (battle.State.SelectedCell is not BoardCell selected)
+                return;
+
+            BoardCell? mergeTarget = null;
+            for (int row = 0; row < BattleConfig.DefenderRows; row++)
+            for (int column = 0; column < BattleConfig.Columns; column++)
+            {
+                if (battle.State.GetCellTarget(row, column) != CellTarget.Merge)
+                    continue;
+                if (mergeTarget.HasValue)
+                {
+                    feedbackLabel.text = "点击金色目标选择合成位置";
+                    return;
+                }
+                mergeTarget = new BoardCell(row, column);
+            }
+
+            if (mergeTarget is BoardCell target)
+                battle.ClickCell(target.Row, target.Column);
+            else if (battle.State.GetTower(selected.Row, selected.Column) == null)
+                battle.CancelSelection();
+            else
+                feedbackLabel.text = "当前没有可合成目标";
         }
 
         private void RestartBattle()
@@ -262,8 +332,8 @@ namespace MergeDefense
             label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             label.alignment = alignment;
             label.color = color;
-            label.horizontalOverflow = HorizontalWrapMode.Overflow;
-            label.verticalOverflow = VerticalWrapMode.Overflow;
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Truncate;
             label.supportRichText = false;
             label.text = value;
             return label;
@@ -287,11 +357,11 @@ namespace MergeDefense
             button.transition = animate ? Selectable.Transition.ColorTint : Selectable.Transition.None;
             button.colors = new ColorBlock
             {
-                normalColor = Hex(0xE3E9EA),
-                selectedColor = Color.white,
-                highlightedColor = Color.white,
-                pressedColor = Hex(0xA9CBC5),
-                disabledColor = Hex(0x829099),
+                normalColor = Color.white,
+                selectedColor = Hex(0xF2E4BC),
+                highlightedColor = Hex(0xFFF5D5),
+                pressedColor = Hex(0xE8B94F),
+                disabledColor = Hex(0xA79A7F),
                 colorMultiplier = 1f,
                 fadeDuration = 0.12f
             };
@@ -299,25 +369,22 @@ namespace MergeDefense
             return button;
         }
 
-        private RectTransform Panel(RectTransform parent, string name, Rect rect)
-        {
-            var frame = RectNode(parent, name, rect);
-            bool fullPanel = rect.height >= 90;
-            Picture(frame, PanelFrame, fullPanel ? rounded : tileShape);
-            Picture(RectNode(frame, "PanelFill", new Rect(1, 1, rect.width - 2, rect.height - 2)),
-                PanelFill, fullPanel ? rounded : tileShape);
-            return frame;
-        }
-
         private Image Plate(RectTransform parent, string name, Rect rect, Color color, bool tiled = false)
         {
             return Picture(RectNode(parent, name, rect), color, tiled ? tileShape : null);
         }
 
-        private static Image Picture(RectTransform rect, Color color, Sprite sprite = null, string name = null)
+        private RectTransform Panel(RectTransform parent, string name, Rect rect)
         {
-            if (name != null)
-                rect = RectNode(rect, name, default);
+            RectTransform frame = RectNode(parent, name, rect);
+            Picture(frame, PanelFrame, tileShape);
+            Picture(RectNode(frame, "Inset", new Rect(3, 3, rect.width - 6, rect.height - 6)),
+                Fade(PanelFill, 0.92f), tileShape);
+            return frame;
+        }
+
+        private static Image Picture(RectTransform rect, Color color, Sprite sprite = null)
+        {
             var picture = rect.gameObject.AddComponent<Image>();
             picture.raycastTarget = false;
             picture.color = color;
@@ -358,20 +425,52 @@ namespace MergeDefense
             rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
-        private static Rect Inset(Rect rect, float amount) =>
-            new(rect.x + amount, rect.y + amount, rect.width - 2 * amount, rect.height - 2 * amount);
-
-        private static Rect EnemyRect(int row, int col) =>
-            new(TileX + col * TilePitch, EnemyTop + row * EnemyPitch, TileWidth, EnemyHeight);
-
-        private static Rect TowerRect(int row, int col) =>
-            new(TileX + col * TilePitch, TowerTop + row * TowerPitch, TileWidth, TowerHeight);
-
-        private static Color EnemyTile(int row, int col)
+        private Rect EnemyRect(int row, int column)
         {
-            if (row == BattleConfig.EnemyRows - 1)
-                return col % 2 == 0 ? Hex(0x26303A) : Hex(0x252E37);
-            return col % 2 == 0 ? Tile : Hex(0x172935);
+            float width = LaneWidth(column) * 0.82f;
+            float height = Mathf.Min(48f, LaneHeight * 0.88f);
+            float centerY = SourceToCanvasY(EnemyCentersNormalized[row]);
+            float progress = row / (float)(BattleConfig.EnemyRows - 1);
+            float centerX = Mathf.Lerp(EnemyEntryCenter(column), TowerLaneCenter(column), progress);
+            return new Rect(centerX - width * 0.5f, centerY - height * 0.5f, width, height);
+        }
+
+        private Rect TowerRect(int row, int column)
+        {
+            float width = LaneWidth(column) * 0.82f;
+            float centerY = SourceToCanvasY(TowerCentersNormalized[row]);
+            return new Rect(TowerLaneCenter(column) - width * 0.5f, centerY - TowerHeight * 0.5f, width, TowerHeight);
+        }
+
+        private float TowerLaneCenter(int column) => SourceToCanvasX(TowerLaneCentersNormalized[column]);
+
+        private float EnemyEntryCenter(int column) => SourceToCanvasX(EnemyEntryCentersNormalized[column]);
+
+        private float SourceToCanvasX(float sourceX)
+        {
+            if (battlefieldBackdrop == null || battlefieldTexture == null)
+                return sourceX * ReferenceSize.x;
+            Rect uv = battlefieldBackdrop.uvRect;
+            return Mathf.InverseLerp(uv.xMin, uv.xMax, sourceX) * ReferenceSize.x;
+        }
+
+        private float SourceToCanvasY(float sourceY)
+        {
+            if (battlefieldBackdrop == null || battlefieldTexture == null)
+                return sourceY * ReferenceSize.y;
+            Rect uv = battlefieldBackdrop.uvRect;
+            return (1f - Mathf.InverseLerp(uv.yMin, uv.yMax, sourceY)) * ReferenceSize.y;
+        }
+
+        private float LaneWidth(int column)
+        {
+            float leftGap = column == 0
+                ? TowerLaneCenter(1) - TowerLaneCenter(0)
+                : TowerLaneCenter(column) - TowerLaneCenter(column - 1);
+            float rightGap = column == BattleConfig.Columns - 1
+                ? TowerLaneCenter(column) - TowerLaneCenter(column - 1)
+                : TowerLaneCenter(column + 1) - TowerLaneCenter(column);
+            return Mathf.Min(leftGap, rightGap);
         }
 
         private static Color Hex(int rgb) =>
@@ -383,29 +482,44 @@ namespace MergeDefense
             return color;
         }
 
+        private static Rect CenterCrop(float screenAspect, Texture2D texture)
+        {
+            float imageAspect = texture.width / (float)texture.height;
+            float viewportAspect = screenAspect > 0f ? screenAspect : imageAspect;
+            if (viewportAspect > imageAspect)
+            {
+                float height = imageAspect / viewportAspect;
+                return new Rect(0f, (1f - height) * 0.5f, 1f, height);
+            }
+
+            float width = viewportAspect / imageAspect;
+            return new Rect((1f - width) * 0.5f, 0f, width, 1f);
+        }
+
         private static Sprite MakeShape(int radius)
         {
-            int size = radius * 2 + 2;
+            const int size = 16;
+            int cut = Mathf.Clamp(radius / 2, 2, 5);
             var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
             {
-                name = "Battle HUD round corners",
+                name = "Meadow pixel stepped frame",
                 wrapMode = TextureWrapMode.Clamp,
-                filterMode = FilterMode.Bilinear
+                filterMode = FilterMode.Point
             };
             var pixels = new Color[size * size];
             for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
             {
-                for (int x = 0; x < size; x++)
-                {
-                    float dx = x + 0.5f - Mathf.Clamp(x + 0.5f, radius, size - radius);
-                    float dy = y + 0.5f - Mathf.Clamp(y + 0.5f, radius, size - radius);
-                    pixels[y * size + x] = Fade(Color.white, Mathf.Clamp01(radius - Mathf.Sqrt(dx * dx + dy * dy) + 0.1f));
-                }
+                bool inCorner = (x < cut && y < cut && x + y < cut) ||
+                    (x < cut && y >= size - cut && x + size - y - 1 < cut) ||
+                    (x >= size - cut && y < cut && size - x - 1 + y < cut) ||
+                    (x >= size - cut && y >= size - cut && size - x - 1 + size - y - 1 < cut);
+                pixels[y * size + x] = inCorner ? Color.clear : Color.white;
             }
             texture.SetPixels(pixels);
             texture.Apply(false, true);
             return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100, 0,
-                SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
+                SpriteMeshType.FullRect, new Vector4(cut, cut, cut, cut));
         }
     }
 }

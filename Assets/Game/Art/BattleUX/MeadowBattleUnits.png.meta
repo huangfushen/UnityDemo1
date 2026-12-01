@@ -1,0 +1,2459 @@
+fileFormatVersion: 2
+guid: 16c68b859ef4db845ac7ec6a14f53407
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4041018715109476429
+    second: MeadowBattleUnits_0
+  - first:
+      213: -1178717600362148131
+    second: MeadowBattleUnits_1
+  - first:
+      213: -8337898054523402123
+    second: MeadowBattleUnits_2
+  - first:
+      213: 873708388821205757
+    second: MeadowBattleUnits_3
+  - first:
+      213: 3101026850391310204
+    second: MeadowBattleUnits_4
+  - first:
+      213: -3241975068961747537
+    second: MeadowBattleUnits_5
+  - first:
+      213: 8737206884675616441
+    second: MeadowBattleUnits_6
+  - first:
+      213: -4655950386847264401
+    second: MeadowBattleUnits_7
+  - first:
+      213: 785219046111788738
+    second: MeadowBattleUnits_8
+  - first:
+      213: -6245676150187924277
+    second: MeadowBattleUnits_9
+  - first:
+      213: -66943823907150469
+    second: MeadowBattleUnits_10
+  - first:
+      213: 3673805516773388199
+    second: MeadowBattleUnits_11
+  - first:
+      213: -8428043615512491322
+    second: MeadowBattleUnits_12
+  - first:
+      213: 6725958715664534943
+    second: MeadowBattleUnits_13
+  - first:
+      213: -5556415444070410504
+    second: MeadowBattleUnits_14
+  - first:
+      213: -4471454209346141265
+    second: MeadowBattleUnits_15
+  - first:
+      213: -3407491198090710229
+    second: MeadowBattleUnits_16
+  - first:
+      213: 4428053800688726401
+    second: MeadowBattleUnits_17
+  - first:
+      213: 2378723162047098518
+    second: MeadowBattleUnits_18
+  - first:
+      213: 2433024946694732876
+    second: MeadowBattleUnits_19
+  - first:
+      213: -3006280923937733478
+    second: MeadowBattleUnits_20
+  - first:
+      213: -284673806607055872
+    second: MeadowBattleUnits_21
+  - first:
+      213: -2425805431595822321
+    second: MeadowBattleUnits_22
+  - first:
+      213: -2331967960358257936
+    second: MeadowBattleUnits_23
+  - first:
+      213: 4725562341515055551
+    second: MeadowBattleUnits_24
+  - first:
+      213: -8479019718474020904
+    second: MeadowBattleUnits_25
+  - first:
+      213: -6684219276699913142
+    second: MeadowBattleUnits_26
+  - first:
+      213: -4320889241358381417
+    second: MeadowBattleUnits_27
+  - first:
+      213: -1939296226142017425
+    second: MeadowBattleUnits_28
+  - first:
+      213: 7475353355401436749
+    second: MeadowBattleUnits_29
+  - first:
+      213: -2403378625550271163
+    second: MeadowBattleUnits_30
+  - first:
+      213: 5052138151184829841
+    second: MeadowBattleUnits_31
+  - first:
+      213: 912018835355083671
+    second: MeadowBattleUnits_32
+  - first:
+      213: -3965310935672740210
+    second: MeadowBattleUnits_33
+  - first:
+      213: -2779807118591627012
+    second: MeadowBattleUnits_34
+  - first:
+      213: -6592377017460744425
+    second: MeadowBattleUnits_35
+  - first:
+      213: -5775017634527596655
+    second: MeadowBattleUnits_36
+  - first:
+      213: -3433085015267274224
+    second: MeadowBattleUnits_37
+  - first:
+      213: 8433804154967316739
+    second: MeadowBattleUnits_38
+  - first:
+      213: -5481212942544365997
+    second: MeadowBattleUnits_39
+  - first:
+      213: 2692880961382518356
+    second: MeadowBattleUnits_40
+  - first:
+      213: -3621759519814461876
+    second: MeadowBattleUnits_41
+  - first:
+      213: -4384781895982914614
+    second: MeadowBattleUnits_42
+  - first:
+      213: -6475925914390553753
+    second: MeadowBattleUnits_43
+  - first:
+      213: 7205826425437074335
+    second: MeadowBattleUnits_44
+  - first:
+      213: -263938371876697192
+    second: MeadowBattleUnits_45
+  - first:
+      213: -1135269952765222521
+    second: MeadowBattleUnits_46
+  - first:
+      213: 6987599135688901923
+    second: MeadowBattleUnits_47
+  - first:
+      213: -2714348451955840784
+    second: MeadowBattleUnits_48
+  - first:
+      213: -1086489223471850977
+    second: MeadowBattleUnits_49
+  - first:
+      213: 637546973072011744
+    second: MeadowBattleUnits_50
+  - first:
+      213: 7980922541704927923
+    second: MeadowBattleUnits_51
+  - first:
+      213: -9118370725101968655
+    second: MeadowBattleUnits_52
+  - first:
+      213: -6626660705464598902
+    second: MeadowBattleUnits_53
+  - first:
+      213: 6944579108128700986
+    second: MeadowBattleUnits_54
+  - first:
+      213: 9101584010513438670
+    second: MeadowBattleUnits_55
+  - first:
+      213: -437022205738759346
+    second: MeadowBattleUnits_56
+  - first:
+      213: 2510606690909857958
+    second: MeadowBattleUnits_57
+  - first:
+      213: -663954430186106403
+    second: MeadowBattleUnits_58
+  - first:
+      213: 6724076008547270
+    second: MeadowBattleUnits_59
+  - first:
+      213: -2514988005601236816
+    second: MeadowBattleUnits_60
+  - first:
+      213: -8021805509573421380
+    second: MeadowBattleUnits_61
+  - first:
+      213: 4680189554813877161
+    second: MeadowBattleUnits_62
+  - first:
+      213: 831781679322456758
+    second: MeadowBattleUnits_63
+  - first:
+      213: 9050678352564560000
+    second: MeadowBattleUnits_64
+  - first:
+      213: -1907681022124811156
+    second: MeadowBattleUnits_65
+  - first:
+      213: 5836251223571360656
+    second: MeadowBattleUnits_66
+  - first:
+      213: -4113929978356682357
+    second: MeadowBattleUnits_67
+  - first:
+      213: 5817853964640648759
+    second: MeadowBattleUnits_68
+  - first:
+      213: -6758231620813867715
+    second: MeadowBattleUnits_69
+  - first:
+      213: -5828102833924567789
+    second: MeadowBattleUnits_70
+  - first:
+      213: -1939047967184456989
+    second: MeadowBattleUnits_71
+  - first:
+      213: -3937062368814784698
+    second: MeadowBattleUnits_72
+  - first:
+      213: -2840629731628274614
+    second: MeadowBattleUnits_73
+  - first:
+      213: -4024874097359980990
+    second: MeadowBattleUnits_74
+  - first:
+      213: -7939021140342831228
+    second: MeadowBattleUnits_75
+  - first:
+      213: 5497995737731262193
+    second: MeadowBattleUnits_76
+  - first:
+      213: -6667889336271187938
+    second: MeadowBattleUnits_77
+  - first:
+      213: -3991491944835585602
+    second: MeadowBattleUnits_78
+  - first:
+      213: -1926100201946105103
+    second: MeadowBattleUnits_79
+  - first:
+      213: -5223155172407049029
+    second: MeadowBattleUnits_80
+  - first:
+      213: -362457911013856396
+    second: MeadowBattleUnits_81
+  - first:
+      213: -72110416948015523
+    second: MeadowBattleUnits_82
+  - first:
+      213: 5667886818644747498
+    second: MeadowBattleUnits_83
+  - first:
+      213: 7816182876763902818
+    second: MeadowBattleUnits_84
+  - first:
+      213: -2858650633429386651
+    second: MeadowBattleUnits_85
+  - first:
+      213: 2535561967490737108
+    second: MeadowBattleUnits_86
+  - first:
+      213: 4914615841419752033
+    second: MeadowBattleUnits_87
+  - first:
+      213: 8405690876643358814
+    second: MeadowBattleUnits_88
+  - first:
+      213: 650824510348085591
+    second: MeadowBattleUnits_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MeadowBattleUnits_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 489
+        width: 483
+        height: 519
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d484ec47c15941830800000000000000
+      internalID: 4041018715109476429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 995
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddec9eb669a54afe0800000000000000
+      internalID: -1178717600362148131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_2
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 994
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57846be35e5d94c80800000000000000
+      internalID: -8337898054523402123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_3
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 991
+        width: 45
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df287f88629002c00800000000000000
+      internalID: 873708388821205757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_4
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 389
+        width: 567
+        height: 635
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fb5809d7f090b20800000000000000
+      internalID: 3101026850391310204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_5
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 503
+        width: 435
+        height: 521
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fadccdbf9d03203d0800000000000000
+      internalID: -3241975068961747537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_6
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 953
+        width: 49
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9beff22be5bc04970800000000000000
+      internalID: 8737206884675616441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_7
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 983
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61502c9acdb26fb0800000000000000
+      internalID: -4655950386847264401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_8
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 951
+        width: 19
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce3d5aef88a5ea00800000000000000
+      internalID: 785219046111788738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_9
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 855
+        width: 131
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc46be5e1a6e259a0800000000000000
+      internalID: -6245676150187924277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_10
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 923
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75ab1462fa221ff0800000000000000
+      internalID: -66943823907150469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_11
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 955
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afe52127aafbf230800000000000000
+      internalID: 3673805516773388199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_12
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 945
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca01e14cf2990b80800000000000000
+      internalID: -8428043615512491322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_13
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 901
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d8025f0d7675d50800000000000000
+      internalID: 6725958715664534943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_14
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 927
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f650bfb795a3e2b0800000000000000
+      internalID: -5556415444070410504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_15
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 867
+        width: 51
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa38f7e561432f1c0800000000000000
+      internalID: -4471454209346141265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_16
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 877
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b23788a1fc826b0d0800000000000000
+      internalID: -3407491198090710229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_17
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 889
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181be5c887b937d30800000000000000
+      internalID: 4428053800688726401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 892
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69eafc4ec1ce20120800000000000000
+      internalID: 2378723162047098518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_19
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 895
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c376d5c47d3c120800000000000000
+      internalID: 2433024946694732876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_20
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 823
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9488a97d6b8746d0800000000000000
+      internalID: -3006280923937733478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_21
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 833
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00404506ea2ac0cf0800000000000000
+      internalID: -284673806607055872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_22
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 837
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03948bffcec55ed0800000000000000
+      internalID: -2425805431595822321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_23
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 829
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0faf04fce7f23afd0800000000000000
+      internalID: -2331967960358257936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_24
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 823
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1d7f999e1949140800000000000000
+      internalID: 4725562341515055551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_25
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 685
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7c2d46d78745a80800000000000000
+      internalID: -8479019718474020904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_26
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 701
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44bb7b7bf1ec33a0800000000000000
+      internalID: -6684219276699913142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_27
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 677
+        width: 114
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ec607c02e1904c0800000000000000
+      internalID: -4320889241358381417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_28
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 685
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68ac8e6b5c3615e0800000000000000
+      internalID: -1939296226142017425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_29
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 607
+        width: 119
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e1a37454acdb760800000000000000
+      internalID: 7475353355401436749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_30
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 625
+        width: 51
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d3f4bafdb75aed0800000000000000
+      internalID: -2403378625550271163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_31
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 673
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19d029191eccc1640800000000000000
+      internalID: 5052138151184829841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_32
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 669
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7932ec57c4428ac00800000000000000
+      internalID: 912018835355083671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_33
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 623
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86214f86b268f8c0800000000000000
+      internalID: -3965310935672740210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_34
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 617
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf07e3857242c69d0800000000000000
+      internalID: -2779807118591627012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_35
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 609
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f9dc0d70c2384a0800000000000000
+      internalID: -6592377017460744425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_36
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 599
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19fad5a0f040bdfa0800000000000000
+      internalID: -5775017634527596655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_37
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 599
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012174d2e5b3b50d0800000000000000
+      internalID: -3433085015267274224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_38
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 582
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3095a0ad134ea0570800000000000000
+      internalID: 8433804154967316739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_39
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 558
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3569e559ed1dee3b0800000000000000
+      internalID: -5481212942544365997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_40
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 569
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e0e9587f80f5520800000000000000
+      internalID: 2692880961382518356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_41
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 567
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46d197d7ececbdc0800000000000000
+      internalID: -3621759519814461876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_42
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 513
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3ef50e8102623c0800000000000000
+      internalID: -4384781895982914614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_43
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 479
+        width: 37
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b110911b3e026a0800000000000000
+      internalID: -6475925914390553753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_44
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 527
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93bc41b4fc300460800000000000000
+      internalID: 7205826425437074335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_45
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 503
+        width: 27
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bc1bdf27d465cf0800000000000000
+      internalID: -263938371876697192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_46
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 535
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781214d2ef5be30f0800000000000000
+      internalID: -1135269952765222521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_47
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 529
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325409b5460f8f060800000000000000
+      internalID: 6987599135688901923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_48
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 501
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f86a84d672b45ad0800000000000000
+      internalID: -2714348451955840784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_49
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 495
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a9ba6cec30ce0f0800000000000000
+      internalID: -1086489223471850977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_50
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 489
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e13599189509d800800000000000000
+      internalID: 637546973072011744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_51
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 499
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bada3654cee1ce60800000000000000
+      internalID: 7980922541704927923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_52
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 497
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2e9fff22a057180800000000000000
+      internalID: -9118370725101968655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_53
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 487
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e3ebba23f5904a0800000000000000
+      internalID: -6626660705464598902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_54
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 503
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a3c96a7e9106060800000000000000
+      internalID: 6944579108128700986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_55
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 503
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec757007f625f4e70800000000000000
+      internalID: 9101584010513438670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_56
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 498
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4bcbfb8e926fe9f0800000000000000
+      internalID: -437022205738759346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_57
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 457
+        width: 39
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8a66ecb7777d220800000000000000
+      internalID: 2510606690909857958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_58
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 497
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1d5b9a6f829c6f0800000000000000
+      internalID: -663954430186106403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_59
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 487
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3aee1f283e71000800000000000000
+      internalID: 6724076008547270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_60
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 487
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b825cfdbb7f81dd0800000000000000
+      internalID: -2514988005601236816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_61
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 0
+        width: 554
+        height: 526
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6da90f362dca090800000000000000
+      internalID: -8021805509573421380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_62
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 444
+        width: 43
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9abbc287a9f53f040800000000000000
+      internalID: 4680189554813877161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 559
+        height: 491
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b261b6c7051b8b00800000000000000
+      internalID: 831781679322456758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_64
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 0
+        width: 491
+        height: 490
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080ade452087a9d70800000000000000
+      internalID: 9050678352564560000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_65
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 478
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c1f7bb73e8685e0800000000000000
+      internalID: -1907681022124811156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_66
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 482
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09be8e8e0978ef050800000000000000
+      internalID: 5836251223571360656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_67
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 475
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8138313b7268e6c0800000000000000
+      internalID: -4113929978356682357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_68
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 449
+        width: 35
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ef0854b5b2db050800000000000000
+      internalID: 5817853964640648759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_69
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 355
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35b393c520f532a0800000000000000
+      internalID: -6758231620813867715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_70
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 323
+        width: 23
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d8a75e95b6e1fa0800000000000000
+      internalID: -5828102833924567789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_71
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 353
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2f689b52e1715e0800000000000000
+      internalID: -1939047967184456989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_72
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 362
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f9c3092aebc59c0800000000000000
+      internalID: -3937062368814784698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_73
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 295
+        width: 27
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c22e33f4e0498d0800000000000000
+      internalID: -2840629731628274614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_74
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 319
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 246ff294556c428c0800000000000000
+      internalID: -4024874097359980990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_75
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 181
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4878c89e55ee2d190800000000000000
+      internalID: -7939021140342831228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_76
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 157
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f6651c6efdcc4c40800000000000000
+      internalID: 5497995737731262193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_77
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 97
+        width: 39
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10d0f50af5e673a0800000000000000
+      internalID: -6667889336271187938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_78
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 127
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9ed38593f5b98c0800000000000000
+      internalID: -3991491944835585602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_79
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 135
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fab13d321e1545e0800000000000000
+      internalID: -1926100201946105103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_80
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 102
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb40fed4b00a387b0800000000000000
+      internalID: -5223155172407049029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_81
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 45
+        width: 37
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b2df7437a48faf0800000000000000
+      internalID: -362457911013856396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_82
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 25
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e453535ffcffef0800000000000000
+      internalID: -72110416948015523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_83
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 23
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae46074280168ae40800000000000000
+      internalID: 5667886818644747498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_84
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 15
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263d00d1ae8a87c60800000000000000
+      internalID: 7816182876763902818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_85
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56afe7905680458d0800000000000000
+      internalID: -2858650633429386651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_86
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 23
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3a64aec20203320800000000000000
+      internalID: 2535561967490737108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_87
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 21
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162f45ba119343440800000000000000
+      internalID: 4914615841419752033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_88
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 23
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58b11a215307a470800000000000000
+      internalID: 8405690876643358814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MeadowBattleUnits_89
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 0
+        width: 39
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7594a66a171380900800000000000000
+      internalID: 650824510348085591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MeadowBattleUnits_0: 4041018715109476429
+      MeadowBattleUnits_1: -1178717600362148131
+      MeadowBattleUnits_10: -66943823907150469
+      MeadowBattleUnits_11: 3673805516773388199
+      MeadowBattleUnits_12: -8428043615512491322
+      MeadowBattleUnits_13: 6725958715664534943
+      MeadowBattleUnits_14: -5556415444070410504
+      MeadowBattleUnits_15: -4471454209346141265
+      MeadowBattleUnits_16: -3407491198090710229
+      MeadowBattleUnits_17: 4428053800688726401
+      MeadowBattleUnits_18: 2378723162047098518
+      MeadowBattleUnits_19: 2433024946694732876
+      MeadowBattleUnits_2: -8337898054523402123
+      MeadowBattleUnits_20: -3006280923937733478
+      MeadowBattleUnits_21: -284673806607055872
+      MeadowBattleUnits_22: -2425805431595822321
+      MeadowBattleUnits_23: -2331967960358257936
+      MeadowBattleUnits_24: 4725562341515055551
+      MeadowBattleUnits_25: -8479019718474020904
+      MeadowBattleUnits_26: -6684219276699913142
+      MeadowBattleUnits_27: -4320889241358381417
+      MeadowBattleUnits_28: -1939296226142017425
+      MeadowBattleUnits_29: 7475353355401436749
+      MeadowBattleUnits_3: 873708388821205757
+      MeadowBattleUnits_30: -2403378625550271163
+      MeadowBattleUnits_31: 5052138151184829841
+      MeadowBattleUnits_32: 912018835355083671
+      MeadowBattleUnits_33: -3965310935672740210
+      MeadowBattleUnits_34: -2779807118591627012
+      MeadowBattleUnits_35: -6592377017460744425
+      MeadowBattleUnits_36: -5775017634527596655
+      MeadowBattleUnits_37: -3433085015267274224
+      MeadowBattleUnits_38: 8433804154967316739
+      MeadowBattleUnits_39: -5481212942544365997
+      MeadowBattleUnits_4: 3101026850391310204
+      MeadowBattleUnits_40: 2692880961382518356
+      MeadowBattleUnits_41: -3621759519814461876
+      MeadowBattleUnits_42: -4384781895982914614
+      MeadowBattleUnits_43: -6475925914390553753
+      MeadowBattleUnits_44: 7205826425437074335
+      MeadowBattleUnits_45: -263938371876697192
+      MeadowBattleUnits_46: -1135269952765222521
+      MeadowBattleUnits_47: 6987599135688901923
+      MeadowBattleUnits_48: -2714348451955840784
+      MeadowBattleUnits_49: -1086489223471850977
+      MeadowBattleUnits_5: -3241975068961747537
+      MeadowBattleUnits_50: 637546973072011744
+      MeadowBattleUnits_51: 7980922541704927923
+      MeadowBattleUnits_52: -9118370725101968655
+      MeadowBattleUnits_53: -6626660705464598902
+      MeadowBattleUnits_54: 6944579108128700986
+      MeadowBattleUnits_55: 9101584010513438670
+      MeadowBattleUnits_56: -437022205738759346
+      MeadowBattleUnits_57: 2510606690909857958
+      MeadowBattleUnits_58: -663954430186106403
+      MeadowBattleUnits_59: 6724076008547270
+      MeadowBattleUnits_6: 8737206884675616441
+      MeadowBattleUnits_60: -2514988005601236816
+      MeadowBattleUnits_61: -8021805509573421380
+      MeadowBattleUnits_62: 4680189554813877161
+      MeadowBattleUnits_63: 831781679322456758
+      MeadowBattleUnits_64: 9050678352564560000
+      MeadowBattleUnits_65: -1907681022124811156
+      MeadowBattleUnits_66: 5836251223571360656
+      MeadowBattleUnits_67: -4113929978356682357
+      MeadowBattleUnits_68: 5817853964640648759
+      MeadowBattleUnits_69: -6758231620813867715
+      MeadowBattleUnits_7: -4655950386847264401
+      MeadowBattleUnits_70: -5828102833924567789
+      MeadowBattleUnits_71: -1939047967184456989
+      MeadowBattleUnits_72: -3937062368814784698
+      MeadowBattleUnits_73: -2840629731628274614
+      MeadowBattleUnits_74: -4024874097359980990
+      MeadowBattleUnits_75: -7939021140342831228
+      MeadowBattleUnits_76: 5497995737731262193
+      MeadowBattleUnits_77: -6667889336271187938
+      MeadowBattleUnits_78: -3991491944835585602
+      MeadowBattleUnits_79: -1926100201946105103
+      MeadowBattleUnits_8: 785219046111788738
+      MeadowBattleUnits_80: -5223155172407049029
+      MeadowBattleUnits_81: -362457911013856396
+      MeadowBattleUnits_82: -72110416948015523
+      MeadowBattleUnits_83: 5667886818644747498
+      MeadowBattleUnits_84: 7816182876763902818
+      MeadowBattleUnits_85: -2858650633429386651
+      MeadowBattleUnits_86: 2535561967490737108
+      MeadowBattleUnits_87: 4914615841419752033
+      MeadowBattleUnits_88: 8405690876643358814
+      MeadowBattleUnits_89: 650824510348085591
+      MeadowBattleUnits_9: -6245676150187924277
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

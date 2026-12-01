@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+  <rect width="1440" height="960" fill="#f7f3e7"/>
+  <path d="M0 0h1440v22H0z" fill="#78a94b"/>
+  <text x="72" y="94" fill="#493e39" font-family="Segoe UI, sans-serif" font-size="38" font-weight="700">MEADOW RELICS</text>
+  <text x="72" y="134" fill="#79513a" font-family="Segoe UI, sans-serif" font-size="20">合成防线 · 林地遗迹像素风色卡</text>
+  <text x="1368" y="94" fill="#8b765b" font-family="Segoe UI, sans-serif" font-size="16" text-anchor="end">16-BIT FANTASY / PROJECT PALETTE</text>
+  <text x="72" y="200" fill="#493e39" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">ENVIRONMENT / 环境基色</text>
+
+  <g font-family="Segoe UI, sans-serif">
+    <g transform="translate(72 226)">
+      <rect width="304" height="164" rx="4" fill="#79c8ef"/><path d="M0 134h304v30H0z" fill="#493e39" opacity=".1"/>
+      <text x="16" y="30" fill="#493e39" font-size="15" font-weight="700">天空蓝 / SKY</text><text x="16" y="149" fill="#493e39" font-size="19" font-weight="700">#79C8EF</text>
+    </g>
+    <g transform="translate(392 226)">
+      <rect width="304" height="164" rx="4" fill="#78a94b"/><path d="M0 134h304v30H0z" fill="#493e39" opacity=".12"/>
+      <text x="16" y="30" fill="#fff9e9" font-size="15" font-weight="700">叶片绿 / LEAF</text><text x="16" y="149" fill="#fff9e9" font-size="19" font-weight="700">#78A94B</text>
+    </g>
+    <g transform="translate(712 226)">
+      <rect width="304" height="164" rx="4" fill="#526b3a"/><path d="M0 134h304v30H0z" fill="#17231b" opacity=".18"/>
+      <text x="16" y="30" fill="#fff9e9" font-size="15" font-weight="700">苔藓深绿 / MOSS</text><text x="16" y="149" fill="#fff9e9" font-size="19" font-weight="700">#526B3A</text>
+    </g>
+    <g transform="translate(1032 226)">
+      <rect width="336" height="164" rx="4" fill="#d8c397"/><path d="M0 134h336v30H0z" fill="#493e39" opacity=".12"/>
+      <text x="16" y="30" fill="#493e39" font-size="15" font-weight="700">石灰岩 / LIMESTONE</text><text x="16" y="149" fill="#493e39" font-size="19" font-weight="700">#D8C397</text>
+    </g>
+    <g transform="translate(72 410)">
+      <rect width="304" height="164" rx="4" fill="#f2e4bc" stroke="#d8c397" stroke-width="2"/><path d="M0 134h304v30H0z" fill="#493e39" opacity=".08"/>
+      <text x="16" y="30" fill="#493e39" font-size="15" font-weight="700">暖高光 / WARM LIGHT</text><text x="16" y="149" fill="#493e39" font-size="19" font-weight="700">#F2E4BC</text>
+    </g>
+    <g transform="translate(392 410)">
+      <rect width="304" height="164" rx="4" fill="#8b765b"/><path d="M0 134h304v30H0z" fill="#302821" opacity=".2"/>
+      <text x="16" y="30" fill="#fff9e9" font-size="15" font-weight="700">石材阴影 / STONE SHADE</text><text x="16" y="149" fill="#fff9e9" font-size="19" font-weight="700">#8B765B</text>
+    </g>
+    <g transform="translate(712 410)">
+      <rect width="304" height="164" rx="4" fill="#79513a"/><path d="M0 134h304v30H0z" fill="#24170f" opacity=".2"/>
+      <text x="16" y="30" fill="#fff9e9" font-size="15" font-weight="700">木框棕 / WOOD</text><text x="16" y="149" fill="#fff9e9" font-size="19" font-weight="700">#79513A</text>
+    </g>
+    <g transform="translate(1032 410)">
+      <rect width="336" height="164" rx="4" fill="#c87b4c"/><path d="M0 134h336v30H0z" fill="#493e39" opacity=".16"/>
+      <text x="16" y="30" fill="#fff9e9" font-size="15" font-weight="700">陶土橙 / TERRACOTTA</text><text x="16" y="149" fill="#fff9e9" font-size="19" font-weight="700">#C87B4C</text>
+    </g>
+  </g>
+
+  <text x="72" y="634" fill="#493e39" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">GAMEPLAY ACCENTS / 战斗识别色</text>
+  <g font-family="Segoe UI, sans-serif">
+    <g transform="translate(72 660)">
+      <rect width="205" height="194" rx="4" fill="#e8b94f"/><text x="14" y="30" fill="#493e39" font-size="14" font-weight="700">合成 / SELECT</text><text x="14" y="178" fill="#493e39" font-size="17" font-weight="700">#E8B94F</text>
+    </g>
+    <g transform="translate(291 660)">
+      <rect width="205" height="194" rx="4" fill="#ea783c"/><text x="14" y="30" fill="#fff9e9" font-size="14" font-weight="700">火塔 / FLAME</text><text x="14" y="178" fill="#fff9e9" font-size="17" font-weight="700">#EA783C</text>
+    </g>
+    <g transform="translate(510 660)">
+      <rect width="205" height="194" rx="4" fill="#4c9bb8"/><text x="14" y="30" fill="#fff9e9" font-size="14" font-weight="700">弩塔 / CROSSBOW</text><text x="14" y="178" fill="#fff9e9" font-size="17" font-weight="700">#4C9BB8</text>
+    </g>
+    <g transform="translate(729 660)">
+      <rect width="205" height="194" rx="4" fill="#8175c5"/><text x="14" y="30" fill="#fff9e9" font-size="14" font-weight="700">雷塔 / LIGHTNING</text><text x="14" y="178" fill="#fff9e9" font-size="17" font-weight="700">#8175C5</text>
+    </g>
+    <g transform="translate(948 660)">
+      <rect width="205" height="194" rx="4" fill="#d94f4b"/><text x="14" y="30" fill="#fff9e9" font-size="14" font-weight="700">突破警报 / ALERT</text><text x="14" y="178" fill="#fff9e9" font-size="17" font-weight="700">#D94F4B</text>
+    </g>
+    <g transform="translate(1167 660)">
+      <rect width="201" height="194" rx="4" fill="#493e39"/><text x="14" y="30" fill="#fff9e9" font-size="14" font-weight="700">深色描边 / OUTLINE</text><text x="14" y="178" fill="#fff9e9" font-size="17" font-weight="700">#493E39</text>
+    </g>
+  </g>
+  <text x="72" y="913" fill="#79513a" font-family="Segoe UI, sans-serif" font-size="15">Pixel art rule: hard stepped edges · no anti-aliasing · Unity filter mode Point · disable mipmaps</text>
+</svg>

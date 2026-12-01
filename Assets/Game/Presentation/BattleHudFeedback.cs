@@ -21,13 +21,6 @@ namespace MergeDefense
         private int resolvedTurn;
         private bool muted;
 
-        private Image BuildStage(RectTransform parent, float x, string description)
-        {
-            var bar = Plate(parent, description + "Stage", new Rect(x, 57, 88, 30), Tile, tiled: true);
-            Label(bar.rectTransform, "Label", new Rect(0, 0, 88, 30), description, 15, Soft, Center, true);
-            return bar;
-        }
-
         private void ShowStep(BattleStep step)
         {
             int stage = -1;
@@ -104,11 +97,13 @@ namespace MergeDefense
                     stepSummary = $"{step.Moves.Count} 名敌人突破 · 基地损失 {damage} 点生命";
                     foreach (EnemyMove move in step.Moves)
                     {
-                        float x = EnemyRect(move.FromRow, move.Column).x;
-                        Pulse(new Rect(x, 525, TileWidth, 44), Coral, 0.37f);
-                        FloatText(new Vector2(x + TileWidth * 0.5f, 547), "突破", Coral, 0.39f);
+                        Rect lane = EnemyRect(move.FromRow, move.Column);
+                        float wallY = 0.776f * 900f;
+                        Pulse(new Rect(lane.center.x - lane.width * 0.45f, wallY - 13, lane.width * 0.90f, 25),
+                            Coral, 0.37f);
+                        FloatText(new Vector2(lane.center.x, wallY - 2), "突破", Coral, 0.39f);
                     }
-                    Pulse(new Rect(875, 44, 235, 68), Coral, 0.40f);
+                    Pulse(new Rect(760, 723, 80, 54), Coral, 0.40f);
                     PlayCue(4, 0.70f);
                     break;
 
@@ -130,7 +125,7 @@ namespace MergeDefense
                     break;
             }
             for (int i = 0; i < phaseSegments.Length; i++)
-                phaseSegments[i].color = i == stage ? i == 3 ? MergeTile : Coverage : Tile;
+                phaseSegments[i].color = i == stage ? i == 3 ? Coral : i == 0 ? Sky : MergeTile : Tile;
             feedbackLabel.text = stepSummary;
         }
 
@@ -252,6 +247,7 @@ namespace MergeDefense
             muted = !muted;
             audioSource.mute = muted;
             soundLabel.text = muted ? "音效关" : "音效开";
+            soundButton.targetGraphic.color = muted ? PanelFrame : Tile;
         }
 
         private void PlayCue(int index, float volume)

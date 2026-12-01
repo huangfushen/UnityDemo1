@@ -17,12 +17,17 @@ namespace MergeDefense
 
         private void Awake()
         {
-            State = new BattleState(configuration);
+            EnsureState();
+        }
+
+        private void OnEnable()
+        {
+            EnsureState();
         }
 
         private void Update()
         {
-            if (State.Phase != BattlePhase.Resolving)
+            if (State == null || State.Phase != BattlePhase.Resolving)
                 return;
 
             secondsUntilStep -= Time.unscaledDeltaTime;
@@ -72,6 +77,12 @@ namespace MergeDefense
             {
                 publishingStep = false;
             }
+        }
+
+        private void EnsureState()
+        {
+            if (State == null)
+                State = new BattleState(configuration);
         }
 
         private static float GetDisplayTime(BattleStepKind kind)
