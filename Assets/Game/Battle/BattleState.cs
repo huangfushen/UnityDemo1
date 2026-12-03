@@ -23,10 +23,23 @@ namespace MergeDefense
         public BattlePhase Phase { get; private set; } = BattlePhase.Planning;
         public BattleSelection Selection { get; private set; }
         public BoardCell? SelectedCell { get; private set; }
-        public TowerKind NextSummon => config.SummonQueue[summonIndex];
+        public TowerKind NextSummon => GetUpcomingSummon(0);
         public IReadOnlyList<EnemySpawn> NextSpawns { get; private set; }
         public IReadOnlyList<EnemyUnit> Enemies { get; }
         public string Feedback { get; private set; } = string.Empty;
+
+        public TowerKind GetUpcomingSummon(int offset)
+        {
+            if (offset < 0)
+                throw new ArgumentOutOfRangeException(nameof(offset));
+
+            int queueLength = config.SummonQueue.Length;
+            return config.SummonQueue[(summonIndex + offset % queueLength) % queueLength];
+        }
+
+        public TowerStats GetTowerStats(TowerKind kind) => config.GetTowerStats(kind);
+
+        public EnemyStats GetEnemyStats(EnemyKind kind) => config.GetEnemyStats(kind);
 
         public BattleState(BattleConfig config = null)
         {

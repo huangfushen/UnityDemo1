@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore.LowLevel;
 using UnityEngine.UI;
 
 namespace MergeDefense
@@ -10,57 +12,75 @@ namespace MergeDefense
     [RequireComponent(typeof(BattleController))]
     public sealed partial class BattleHud : MonoBehaviour
     {
+        private const string ArtPath = "BattleUX/";
+        private const int EnemyFrameCount = 4;
+        private static readonly string[] TowerNames = { "弩塔", "火塔", "雷塔" };
+        private static readonly string[] TowerSymbols = { "弩", "火", "雷" };
+        private static readonly string[] TowerResources = { "Crossbow", "Flame", "Lightning" };
+        private static readonly string[] EnemyNames = { "普通兵", "快袭兵", "重甲兵" };
+        private static readonly string[] EnemyShortNames = { "普", "快", "重" };
+        private static readonly string[] EnemyResources = { "Soldier", "Raider", "Heavy" };
+        private readonly Color[] towerColors = { Sky, Orange, Hex(0xD5AEFF) };
+        private readonly Color[] enemyColors = { Hex(0x4E7255), Rose, Hex(0x66576E) };
+        private readonly Texture2D[] towerIcons = new Texture2D[TowerNames.Length];
+        private readonly Texture2D[] enemyIcons = new Texture2D[EnemyNames.Length];
+        private readonly Texture2D[] enemyFrames = new Texture2D[EnemyNames.Length];
         private readonly Dictionary<int, EnemyView> enemies = new();
         private readonly Stack<EnemyView> enemyPool = new();
         private readonly List<int> departed = new();
         private readonly int[,] enemyCounts = new int[BattleConfig.EnemyRows, BattleConfig.Columns];
         private readonly int[,] enemySlots = new int[BattleConfig.EnemyRows, BattleConfig.Columns];
-        private readonly Texture2D[] towerIcons = new Texture2D[3];
-        private readonly Texture2D[] enemyIcons = new Texture2D[3];
-        private Texture2D battlefieldTexture;
-        private readonly Color[] towerColors = { Sky, Orange, Hex(0x8175C5) };
-        private readonly Color[] enemyColors = { Mint, Rose, Hex(0x6D6962) };
-        private static readonly string[] TowerNames = { "弩塔", "火塔", "雷塔" };
-        private static readonly string[] EnemyNames = { "普通兵", "快袭兵", "重甲兵" };
-        private static readonly string[] TowerSymbols = { "弩", "火", "雷" };
-        private static readonly string[] EnemySymbols = { "圆", "快", "重" };
+        private readonly int[] breachDamageByLane = new int[BattleConfig.Columns];
+        private readonly RawImage[] upcomingIcons = new RawImage[2];
+        private readonly TextMeshProUGUI[] upcomingLabels = new TextMeshProUGUI[2];
 
         private BattleController battle;
-        private Font font;
+        private TMP_FontAsset font;
         private bool ownsFont;
-        private Sprite rounded;
         private Sprite tileShape;
+        private Sprite woodGrain;
+        private Sprite defenseFillShape;
+        private Sprite defenseOutlineShape;
+        private Sprite heartShape;
+        private readonly RawImage[] sceneryEdges = new RawImage[4];
+        private Vector2 backdropScreenSize;
+        private Texture2D battlefieldTexture;
+        private Texture2D defenseTexture;
         private RectTransform layout;
-        private RawImage battlefieldBackdrop;
-        private float backdropAspect;
         private RectTransform boardLayer;
         private RectTransform enemyLayer;
+        private RectTransform enemyStatusLayer;
         private RectTransform effectLayer;
         private RectTransform resultPanel;
-        private Text resultTitle;
-        private Text resultSummary;
-        private Text turnLabel;
-        private Text waveLabel;
-        private Text healthLabel;
-        private Text nextTurnLabel;
-        private Text feedbackLabel;
-        private Text orderLabel;
-        private Text summonLabel;
-        private Text summonSymbol;
-        private Text selectedTowerLabel;
-        private Text phaseLabel;
-        private RectTransform phasePlaque;
+        private RectTransform ghostLayer;
+        private RawImage ghostIcon;
+        private TextMeshProUGUI ghostSymbol;
+        private Image ghostBadge;
+        private TextMeshProUGUI ghostLabel;
+        private TextMeshProUGUI resultTitle;
+        private TextMeshProUGUI resultSummary;
+        private TextMeshProUGUI turnLabel;
+        private TextMeshProUGUI waveLabel;
+        private TextMeshProUGUI healthLabel;
+        private TextMeshProUGUI nextTurnLabel;
+        private TextMeshProUGUI feedbackLabel;
+        private TextMeshProUGUI summonLabel;
+        private TextMeshProUGUI summonTowerLabel;
+        private TextMeshProUGUI summonSymbol;
+        private TextMeshProUGUI selectedTowerLabel;
+        private TextMeshProUGUI phaseLabel;
         private Image phaseDot;
         private Image[] healthPips;
-        private Text[] healthHearts;
         private Image[] wavePips;
+        private Rect[] forecastRects;
+        private RectTransform[] forecastCards;
+        private RectTransform[] laneNumbers;
         private Image[] nextColumns;
-        private Text[] nextNumbers;
-        private Text[] nextDetails;
+        private TextMeshProUGUI[] nextDetails;
         private RawImage[] nextIcons;
-        private Image[,] enemyTiles;
+        private BattleLaneHighlight[,] enemyTiles;
         private Image[] laneAlerts;
-        private Text[] laneAlertLabels;
+        private TextMeshProUGUI[] laneAlertLabels;
         private TowerCellView[,] towerCells;
         private Button summonButton;
         private Button waitButton;
@@ -69,68 +89,73 @@ namespace MergeDefense
         private Button soundButton;
         private RawImage summonIcon;
 
-        private void Awake()
-        {
-            InitializeHud();
-        }
-
-        private void InitializeHud()
-        {
-            if (layout != null)
-                return;
-
-            battle = GetComponent<BattleController>();
-
-            Transform previousCanvas = transform.Find("BattleCanvas");
-            if (previousCanvas != null)
-            {
-                previousCanvas.gameObject.SetActive(false);
-                Destroy(previousCanvas.gameObject);
-            }
-
-            font = Font.CreateDynamicFontFromOSFont(new[]
-            {
-                "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
-                "Noto Sans CJK SC", "WenQuanYi Zen Hei", "Arial Unicode MS"
-            }, 24);
-            ownsFont = font != null;
-            if (font == null)
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
-            battlefieldTexture = Resources.Load<Texture2D>("BattleUX/MeadowRelicsBattlefield");
-            towerIcons[0] = Resources.Load<Texture2D>("BattleUX/Crossbow");
-            towerIcons[1] = Resources.Load<Texture2D>("BattleUX/Flame");
-            towerIcons[2] = Resources.Load<Texture2D>("BattleUX/Lightning");
-            enemyIcons[0] = Resources.Load<Texture2D>("BattleUX/Soldier");
-            enemyIcons[1] = Resources.Load<Texture2D>("BattleUX/Raider");
-            enemyIcons[2] = Resources.Load<Texture2D>("BattleUX/Heavy");
-            rounded = MakeShape(13);
-            tileShape = MakeShape(7);
-            BuildLayout();
-        }
+        private void Awake() => battle = GetComponent<BattleController>();
 
         private void OnEnable()
         {
-            InitializeHud();
             battle.Changed += Render;
             battle.StepPlayed += ShowStep;
-            Render();
+            if (layout != null)
+                Render();
         }
 
-        private void Start() => Render();
+        private void Start()
+        {
+            TMP_Settings settings = Resources.Load<TMP_Settings>("TMP Settings");
+            font = settings != null ? TMP_Settings.defaultFontAsset : null;
+            if (font == null)
+            {
+                Font source = Resources.Load<Font>("BattleFonts/BattleSansSC");
+                if (source != null)
+                {
+                    font = TMP_FontAsset.CreateFontAsset(source, 52, 6, GlyphRenderMode.SDFAA, 1024, 1024);
+                    ownsFont = font != null;
+                }
+            }
+
+            battlefieldTexture = Resources.Load<Texture2D>(ArtPath + "MeadowRelicsBattlefieldClean")
+                ?? Resources.Load<Texture2D>(ArtPath + "MeadowRelicsBattlefield");
+            defenseTexture = Resources.Load<Texture2D>(ArtPath + "DefenseStoneTile");
+            for (int i = 0; i < towerIcons.Length; i++)
+                towerIcons[i] = Resources.Load<Texture2D>(ArtPath + TowerResources[i]);
+            for (int i = 0; i < enemyIcons.Length; i++)
+            {
+                enemyIcons[i] = Resources.Load<Texture2D>(ArtPath + EnemyResources[i]);
+                Texture2D atlas = Resources.Load<Texture2D>(ArtPath + EnemyResources[i] + "Walk");
+                if (atlas != null && atlas.width == atlas.height * EnemyFrameCount)
+                    enemyFrames[i] = atlas;
+            }
+
+            tileShape = MakeShape();
+            woodGrain = MakeWoodGrain();
+            defenseFillShape = MakeDefenseShape(outline: false);
+            defenseOutlineShape = MakeDefenseShape(outline: true);
+            heartShape = MakeHeart();
+            BuildLayout();
+            Render();
+        }
 
         private void OnDisable()
         {
             battle.Changed -= Render;
             battle.StepPlayed -= ShowStep;
+            dragActive = false;
         }
 
         private void OnDestroy()
         {
-            DestroyShape(rounded);
             DestroyShape(tileShape);
+            DestroyShape(woodGrain);
+            DestroyShape(defenseFillShape);
+            DestroyShape(defenseOutlineShape);
+            DestroyShape(heartShape);
             if (ownsFont)
+            {
+                foreach (Texture2D atlas in font.atlasTextures)
+                    Destroy(atlas);
+                Destroy(font.material);
                 Destroy(font);
+            }
             foreach (AudioClip cue in cues)
                 Destroy(cue);
         }
@@ -145,229 +170,144 @@ namespace MergeDefense
 
         private void Update()
         {
-            UpdateBackdropCrop();
+            if (layout == null)
+                return;
+            UpdateSceneryEdges();
+            Mouse mouse = Mouse.current;
+            if (mouse?.rightButton.wasPressedThisFrame == true || Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
+                suppressLeftGesture = mouse?.leftButton.isPressed == true;
+                CancelInteraction();
+            }
+            if (suppressLeftGesture && (mouse == null || (!mouse.leftButton.isPressed && !mouse.leftButton.wasReleasedThisFrame)))
+                suppressLeftGesture = false;
 
-            if (Mouse.current?.rightButton.wasPressedThisFrame == true ||
-                Keyboard.current?.escapeKey.wasPressedThisFrame == true)
-                battle.CancelSelection();
-
+            float now = Time.unscaledTime;
             foreach (EnemyView enemy in enemies.Values)
-                enemy.Animate(Time.unscaledTime);
+                enemy.Animate(now);
             AnimateEffects();
-        }
-
-        private void UpdateBackdropCrop()
-        {
-            if (battlefieldBackdrop == null || battlefieldTexture == null || Screen.height <= 0)
-                return;
-
-            float aspect = Screen.width / (float)Screen.height;
-            if (Mathf.Abs(aspect - backdropAspect) < 0.001f)
-                return;
-
-            backdropAspect = aspect;
-            battlefieldBackdrop.uvRect = CenterCrop(aspect, battlefieldTexture);
+            UpdatePointerFeedback();
         }
 
         private void Render()
         {
-            BattleState state = battle.State;
-            if (state == null)
+            if (layout == null)
                 return;
-
+            BattleState state = battle.State;
             bool planning = state.Phase == BattlePhase.Planning;
-            bool finished = state.Phase == BattlePhase.Victory || state.Phase == BattlePhase.Defeat;
+            bool finished = state.Phase is BattlePhase.Victory or BattlePhase.Defeat;
             turnLabel.text = state.Turn.ToString("00");
             waveLabel.text = $"{state.Wave} / {state.WaveCount}";
             healthLabel.text = $"{state.BaseHealth} / {state.MaxBaseHealth}";
-            healthLabel.color = state.BaseHealth <= 2 ? Coral : Ink;
+            healthLabel.color = state.BaseHealth <= 2 ? Coral : Soft;
             for (int i = 0; i < healthPips.Length; i++)
-            {
-                bool filled = i < state.BaseHealth;
-                healthPips[i].color = new Color(PanelFrame.r, PanelFrame.g, PanelFrame.b, filled ? 0.72f : 0.42f);
-                healthHearts[i].color = filled ? Coral : Muted;
-            }
+                healthPips[i].color = i < state.BaseHealth ? Coral : Hex(0x9C695A);
             for (int i = 0; i < wavePips.Length; i++)
-                wavePips[i].color = i < state.Wave ? Mint : Grid;
+                wavePips[i].color = i < state.Wave ? Amber : WoodEdge;
 
             RenderForecast(state, finished);
             RenderTowers(state, planning);
             RenderEnemies(state);
 
-            int nextTower = (int)state.NextSummon;
-            summonLabel.text = $"召唤  {TowerNames[nextTower]}  ★1";
-            SetIcon(summonIcon, summonSymbol, towerIcons[nextTower], TowerSymbols[nextTower], PanelFill);
+            int next = (int)state.NextSummon;
+            summonLabel.text = state.Selection == BattleSelection.Summon ? "选择空格" : "召唤";
+            summonTowerLabel.text = $"{TowerNames[next]}   ★1";
+            SetIcon(summonIcon, summonSymbol, towerIcons[next], TowerSymbols[next], Soft);
+            for (int i = 0; i < upcomingIcons.Length; i++)
+            {
+                int kind = (int)state.GetUpcomingSummon(i + 1);
+                SetIcon(upcomingIcons[i], null, towerIcons[kind], "", Soft);
+                upcomingLabels[i].text = TowerNames[kind];
+            }
+
             summonButton.interactable = planning;
             waitButton.interactable = planning;
             cancelButton.gameObject.SetActive(planning && state.Selection != BattleSelection.None);
-            summonButton.targetGraphic.color = state.Selection == BattleSelection.Summon ? Amber : Mint;
+            summonButton.targetGraphic.color = state.Selection == BattleSelection.Summon ? Hex(0x806130) : Hex(0x3C6944);
             soundButton.interactable = !finished;
-            mergeButton.interactable = planning && state.Selection == BattleSelection.Tower;
-            phaseLabel.text = planning ? "布阵中" : finished ? "远征结束" : "交战中";
+            mergeButton.gameObject.SetActive(planning && state.Selection == BattleSelection.Tower && HasMergeTarget(state));
+            phaseLabel.text = planning ? "布阵中" : finished ? "战斗结束" : "结算中";
             phaseDot.color = planning ? Mint : finished ? Muted : Orange;
-            RenderSelection(state);
-            feedbackLabel.text = state.Feedback.Length == 0 ? stepSummary : state.Feedback;
 
+            InvalidatePointerFeedback();
             resultPanel.gameObject.SetActive(finished);
             if (finished)
             {
                 bool won = state.Phase == BattlePhase.Victory;
                 resultTitle.text = won ? "防线守住了" : "防线失守";
                 resultTitle.color = won ? Mint : Coral;
-                resultSummary.text = $"第 {state.Turn} 回合结束   ·   基地剩余 {state.BaseHealth} / {state.MaxBaseHealth}";
+                resultSummary.text = $"第 {state.Turn} 回合结束  ·  基地生命 {state.BaseHealth} / {state.MaxBaseHealth}";
             }
         }
 
         private void RenderForecast(BattleState state, bool finished)
         {
-            nextTurnLabel.text = finished ? "战斗结束" : $"T{state.Turn + 1:00}";
-            for (int col = 0; col < BattleConfig.Columns; col++)
-            {
-                nextColumns[col].color = new Color(PanelFrame.r, PanelFrame.g, PanelFrame.b, 0.86f);
-                nextNumbers[col].color = Soft;
-                nextDetails[col].text = "—";
-                nextIcons[col].texture = null;
-                nextIcons[col].enabled = false;
-            }
-            if (finished || state.NextSpawns.Count == 0)
-                return;
-
-            var counts = new int[BattleConfig.Columns, 3];
-            var firstKind = new int[BattleConfig.Columns];
-            Array.Fill(firstKind, -1);
-            foreach (EnemySpawn spawn in state.NextSpawns)
-            {
-                int kind = (int)spawn.Kind;
-                counts[spawn.Column, kind]++;
-                if (firstKind[spawn.Column] < 0)
-                    firstKind[spawn.Column] = kind;
-                nextColumns[spawn.Column].color = Color.Lerp(PanelFrame, enemyColors[kind], 0.42f);
-                nextNumbers[spawn.Column].color = enemyColors[kind];
-            }
-
+            nextTurnLabel.text = finished ? "来敌结束" : $"来敌 T{state.Turn + 1:00}";
             for (int column = 0; column < BattleConfig.Columns; column++)
             {
-                if (firstKind[column] < 0)
+                nextColumns[column].color = PanelFill;
+                nextDetails[column].text = "—";
+                nextIcons[column].enabled = false;
+                forecastCards[column].gameObject.SetActive(false);
+                laneNumbers[column].gameObject.SetActive(true);
+                if (finished)
                     continue;
-                int kind = firstKind[column];
-                SetIcon(nextIcons[column], null, enemyIcons[kind], string.Empty, Color.white);
-                var details = new System.Text.StringBuilder();
-                for (int enemyKind = 0; enemyKind < 3; enemyKind++)
+
+                int count = 0;
+                EnemyKind first = default;
+                bool mixed = false;
+                foreach (EnemySpawn spawn in state.NextSpawns)
                 {
-                    if (counts[column, enemyKind] == 0)
+                    if (spawn.Column != column)
                         continue;
-                    if (details.Length > 0)
-                        details.Append(' ');
-                    details.Append(EnemyShortNames[enemyKind]).Append('×').Append(counts[column, enemyKind]);
+                    if (count == 0)
+                        first = spawn.Kind;
+                    else if (first != spawn.Kind)
+                        mixed = true;
+                    count++;
                 }
-                nextDetails[column].text = details.ToString();
-                nextNumbers[column].text = "!";
-                nextNumbers[column].color = enemyColors[kind];
+                if (count == 0)
+                    continue;
+
+                int kind = (int)first;
+                forecastCards[column].gameObject.SetActive(true);
+                laneNumbers[column].gameObject.SetActive(false);
+                nextColumns[column].color = Color.Lerp(PanelFill, enemyColors[kind], 0.6f);
+                nextDetails[column].text = mixed ? $"{count} 名" : $"{EnemyShortNames[kind]}×{count}";
+                SetIcon(nextIcons[column], null, enemyIcons[kind], "", Soft);
             }
-        }
-
-        private void RenderSelection(BattleState state)
-        {
-            if (state.Selection == BattleSelection.Summon)
-            {
-                selectedTowerLabel.text = "部署预览  ·  选择发亮空格放置预告塔";
-                orderLabel.text = "占用格不可部署。右键、Esc 或取消选择可返回。";
-                return;
-            }
-
-            if (state.SelectedCell is BoardCell selected)
-            {
-                TowerUnit tower = state.GetTower(selected.Row, selected.Column);
-                if (tower != null)
-                {
-                    int kind = (int)tower.Kind;
-                    int moveTargets = 0;
-                    int mergeTargets = 0;
-                    for (int row = 0; row < BattleConfig.DefenderRows; row++)
-                    for (int column = 0; column < BattleConfig.Columns; column++)
-                    {
-                        if (state.GetCellTarget(row, column) == CellTarget.Move)
-                            moveTargets++;
-                        else if (state.GetCellTarget(row, column) == CellTarget.Merge)
-                            mergeTargets++;
-                    }
-
-                    var columns = new System.Text.StringBuilder();
-                    for (int column = 0; column < BattleConfig.Columns; column++)
-                    {
-                        if (!state.IsColumnCovered(column))
-                            continue;
-                        if (columns.Length > 0)
-                            columns.Append('、');
-                        columns.Append(column + 1);
-                    }
-                    selectedTowerLabel.text = $"{TowerNames[kind]}  ★{tower.Stars}  ·  攻击战线 {columns}  ·  可移 {moveTargets}  ·  可合 {mergeTargets}";
-                    orderLabel.text = tower.Stars == 1
-                        ? "点蓝色「移」格调位，点金色「合」塔释放升星技能。"
-                        : "已达本关最高星级。点蓝色「移」格调位，或取消选择。";
-                    return;
-                }
-            }
-
-            selectedTowerLabel.text = "守住三波来袭，阻止敌军突破防线";
-            orderLabel.text = "点塔查看攻击范围；召唤补位、移动调线、同类合成或等待。";
         }
 
         private void RenderTowers(BattleState state, bool planning)
         {
+            for (int row = 0; row < BattleConfig.DefenderRows; row++)
             for (int column = 0; column < BattleConfig.Columns; column++)
             {
-                bool covered = planning && state.IsColumnCovered(column);
-                for (int row = 0; row < BattleConfig.EnemyRows; row++)
-                    enemyTiles[row, column].color = covered
-                        ? new Color(Coverage.r, Coverage.g, Coverage.b, 0.22f)
-                        : Color.clear;
-
-                for (int row = 0; row < BattleConfig.DefenderRows; row++)
+                TowerCellView cell = towerCells[row, column];
+                TowerUnit tower = state.GetTower(row, column);
+                CellTarget target = state.GetCellTarget(row, column);
+                bool selected = IsSameCell(state.SelectedCell, new BoardCell(row, column));
+                Color color = selected ? Soft : TargetColor(target);
+                cell.Button.interactable = planning;
+                cell.Frame.color = color;
+                cell.Surface.color = Fade(color, selected ? 0.18f : target == CellTarget.None ? 0f : 0.25f);
+                cell.Mark.text = target switch
                 {
-                    TowerCellView cell = towerCells[row, column];
-                    var tower = state.GetTower(row, column);
-                    CellTarget target = state.GetCellTarget(row, column);
-                    bool selected = state.SelectedCell is BoardCell selection &&
-                        selection.Row == row && selection.Column == column;
+                    CellTarget.Merge => "合",
+                    CellTarget.Move => "移",
+                    CellTarget.Summon => "放",
+                    _ => selected ? "选" : ""
+                };
+                cell.Mark.color = color;
+                cell.MarkPlate.gameObject.SetActive(cell.Mark.text.Length != 0);
+                cell.Unit.SetActive(tower != null);
+                if (tower == null)
+                    continue;
 
-                    cell.Button.interactable = planning;
-                    cell.Frame.color = selected ? new Color(Amber.r, Amber.g, Amber.b, 0.78f) : target switch
-                    {
-                        CellTarget.Summon => new Color(Coverage.r, Coverage.g, Coverage.b, 0.50f),
-                        CellTarget.Move => new Color(Sky.r, Sky.g, Sky.b, 0.60f),
-                        CellTarget.Merge => new Color(Amber.r, Amber.g, Amber.b, 0.75f),
-                        _ => tower == null ? new Color(Tile.r, Tile.g, Tile.b, 0.015f)
-                            : new Color(towerColors[(int)tower.Kind].r, towerColors[(int)tower.Kind].g,
-                                towerColors[(int)tower.Kind].b, 0.20f)
-                    };
-                    cell.Frame.color = Fade(cell.Frame.color, target == CellTarget.None || selected ? 0.86f : 0.92f);
-                    cell.Surface.color = selected ? new Color(Selected.r, Selected.g, Selected.b, 0.20f) : target switch
-                    {
-                        CellTarget.Summon => new Color(Coverage.r, Coverage.g, Coverage.b, 0.12f),
-                        CellTarget.Move => new Color(MoveTile.r, MoveTile.g, MoveTile.b, 0.28f),
-                        CellTarget.Merge => new Color(MergeTile.r, MergeTile.g, MergeTile.b, 0.35f),
-                        _ => new Color(Occupied.r, Occupied.g, Occupied.b, tower == null ? 0.0f : 0.10f)
-                    };
-
-                    cell.Unit.SetActive(tower != null);
-                    cell.Mark.text = target switch
-                    {
-                        CellTarget.Merge => "合",
-                        CellTarget.Move => "移",
-                        CellTarget.Summon => "置",
-                        _ => string.Empty
-                    };
-                    cell.Mark.color = target == CellTarget.Merge ? Amber : target == CellTarget.None ? Grid : Soft;
-                    if (tower != null)
-                    {
-                        int kind = (int)tower.Kind;
-                        cell.Name.text = TowerNames[kind];
-                        cell.Name.color = towerColors[kind];
-                        cell.Stars.text = tower.Stars == 2 ? "★★" : "★";
-                        SetIcon(cell.Icon, cell.Symbol, towerIcons[kind], TowerSymbols[kind], towerColors[kind]);
-                    }
-                }
+                int kind = (int)tower.Kind;
+                cell.Name.text = TowerNames[kind];
+                cell.Stars.text = $"★{tower.Stars}";
+                SetIcon(cell.Icon, cell.Symbol, towerIcons[kind], TowerSymbols[kind], towerColors[kind]);
             }
         }
 
@@ -375,101 +315,84 @@ namespace MergeDefense
         {
             Array.Clear(enemyCounts, 0, enemyCounts.Length);
             Array.Clear(enemySlots, 0, enemySlots.Length);
+            Array.Clear(breachDamageByLane, 0, breachDamageByLane.Length);
             foreach (EnemyView view in enemies.Values)
                 view.Present = false;
-            foreach (EnemyUnit enemy in state.Enemies)
-                enemyCounts[enemy.Row, enemy.Column]++;
+            foreach (EnemyUnit unit in state.Enemies)
+                enemyCounts[unit.Row, unit.Column]++;
 
-            var breachDamageByLane = new int[BattleConfig.Columns];
-            foreach (Image alert in laneAlerts)
-                alert.color = new Color(Mint.r, Mint.g, Mint.b, 0.14f);
-            foreach (Text alertLabel in laneAlertLabels)
+            foreach (EnemyUnit unit in state.Enemies)
             {
-                alertLabel.text = "防线稳固";
-                alertLabel.color = Mint;
-            }
-
-            foreach (EnemyUnit enemy in state.Enemies)
-            {
-                int count = enemyCounts[enemy.Row, enemy.Column];
-                int slot = enemySlots[enemy.Row, enemy.Column]++;
-                bool atRisk = enemy.Row + enemy.Speed >= BattleConfig.EnemyRows;
-                int columns = Mathf.Min(count, 2);
-                int rows = (count + columns - 1) / columns;
-                Rect tile = EnemyRect(enemy.Row, enemy.Column);
-                float width = columns == 1 ? tile.width - 8 : (tile.width - 8) / columns;
-                float height = Mathf.Min(84, (tile.height - 2) / rows);
-                var position = new Vector2(tile.center.x + (slot % columns - (columns - 1) * 0.5f) * width,
-                    tile.center.y + (slot / columns - (rows - 1) * 0.5f) * height);
-
-                if (!enemies.TryGetValue(enemy.Id, out EnemyView view))
+                int count = enemyCounts[unit.Row, unit.Column];
+                int slot = enemySlots[unit.Row, unit.Column]++;
+                bool atRisk = unit.Row + unit.Speed >= BattleConfig.EnemyRows;
+                Rect tile = EnemyRect(unit.Row, unit.Column);
+                if (!enemies.TryGetValue(unit.Id, out EnemyView view))
                 {
                     view = enemyPool.Count > 0 ? enemyPool.Pop() : BuildEnemy();
-                    enemies.Add(enemy.Id, view);
-                    view.Target = position;
-                    view.Root.gameObject.SetActive(true);
+                    enemies.Add(unit.Id, view);
+                    view.Initialize(unit.Row, unit.Column);
                 }
-                view.Present = true;
-                if (view.Target != position)
-                {
-                    view.Previous = view.Target;
-                    view.Target = position;
-                }
-                view.Place(width, height);
-                view.MoveUntil = 0;
-                view.Snap();
 
-                int kind = (int)enemy.Kind;
-                SetIcon(view.Icon, view.Symbol, enemyIcons[kind], EnemySymbols[kind], enemyColors[kind]);
-                view.Name.text = count == 1 ? EnemyNames[kind] : "";
-                view.Health.text = count == 1 ? $"{enemy.Health}" : enemy.Health.ToString();
-                view.Badge.text = enemy.Speed > 1 ? $">> {enemy.Speed}" : "";
-                view.Danger.text = atRisk && count == 1 ? $"−{enemy.BreachDamage}" : "";
-                view.Health.color = atRisk ? Coral : Ink;
-                view.Frame.color = atRisk
-                    ? new Color(Coral.r, Coral.g, Coral.b, 0.18f)
-                    : new Color(PanelFrame.r, PanelFrame.g, PanelFrame.b, 0.08f);
+                int kind = (int)unit.Kind;
+                view.Present = true;
+                view.Walk = enemyFrames[kind];
+                view.Portrait = enemyIcons[kind];
+                view.RowChanged = unit.Row != view.Row;
+                view.Row = unit.Row;
+                view.Column = unit.Column;
+                view.Unit = unit;
+                bool singleFastEnemy = count == 1 && unit.Speed > 1;
+                view.Place(tile, count, slot, singleFastEnemy ? 112f : 91f);
+                view.Figure.SetAsLastSibling();
+                view.Status.SetAsLastSibling();
+                string gap = singleFastEnemy ? " " : "  ";
+                string speed = unit.Speed > 1 ? $"{gap}>>{unit.Speed}" : "";
+                string danger = atRisk ? $"{gap}−{unit.BreachDamage}" : "";
+                view.Details.text = $"{(count == 1 ? "血 " : "")}{unit.Health}{speed}{danger}";
+                view.Badge.color = atRisk ? Hex(0x642D23) : Hex(0x26271D);
+                view.Details.color = atRisk ? Hex(0xFFE5BC) : Soft;
+                view.Details.fontSize = count == 1 ? 16 : 15;
+                view.Symbol.enabled = view.Walk == null && view.Portrait == null;
+                view.Symbol.text = view.Symbol.enabled ? EnemyShortNames[kind] : "";
+                view.Symbol.color = enemyColors[kind];
+                view.Icon.enabled = !view.Symbol.enabled;
+                view.Animate(Time.unscaledTime);
+
                 if (atRisk)
-                    breachDamageByLane[enemy.Column] += enemy.BreachDamage;
+                    breachDamageByLane[unit.Column] += unit.BreachDamage;
             }
 
             for (int column = 0; column < BattleConfig.Columns; column++)
             {
                 int damage = breachDamageByLane[column];
-                if (damage <= 0)
-                    continue;
-                laneAlerts[column].color = new Color(Coral.r, Coral.g, Coral.b, 0.88f);
-                laneAlertLabels[column].text = $"突破  −{damage}";
-                laneAlertLabels[column].color = Hex(0xFFF5D5);
+                laneAlerts[column].gameObject.SetActive(damage > 0);
+                laneAlertLabels[column].text = damage > 0 ? $"突破 −{damage}" : "";
             }
 
             departed.Clear();
             foreach (var pair in enemies)
-            {
                 if (!pair.Value.Present)
                     departed.Add(pair.Key);
-            }
             foreach (int id in departed)
             {
                 EnemyView view = enemies[id];
-                view.Root.gameObject.SetActive(false);
+                view.Figure.gameObject.SetActive(false);
+                view.Status.gameObject.SetActive(false);
                 enemyPool.Push(view);
                 enemies.Remove(id);
             }
         }
 
-        private static void SetIcon(RawImage image, Text symbol, Texture2D texture, string fallback, Color color)
+        private static void SetIcon(RawImage image, TextMeshProUGUI symbol, Texture2D texture, string fallback, Color color)
         {
-            if (image == null)
-                return;
             image.texture = texture;
             image.enabled = texture != null;
-            if (symbol != null)
-            {
-                symbol.enabled = texture == null;
-                symbol.text = texture == null ? fallback : string.Empty;
-                symbol.color = color;
-            }
+            if (symbol == null)
+                return;
+            symbol.enabled = texture == null;
+            symbol.text = texture == null ? fallback : "";
+            symbol.color = color;
         }
 
         private sealed class TowerCellView
@@ -477,61 +400,114 @@ namespace MergeDefense
             public Button Button;
             public Image Frame;
             public Image Surface;
+            public Image MarkPlate;
             public GameObject Unit;
-            public Text Name;
-            public Text Stars;
-            public Text Mark;
-            public Text Symbol;
+            public TextMeshProUGUI Name;
+            public TextMeshProUGUI Stars;
+            public TextMeshProUGUI Mark;
+            public TextMeshProUGUI Symbol;
             public RawImage Icon;
         }
 
         private sealed class EnemyView
         {
-            public RectTransform Root;
-            public Image Frame;
+            public RectTransform Figure;
+            public RectTransform Status;
+            public Image Badge;
             public RawImage Icon;
-            public Text Symbol;
-            public Text Name;
-            public Text Health;
-            public Text Badge;
-            public Text Danger;
-            public Vector2 Previous;
-            public Vector2 Target;
-            public float MoveUntil;
+            public TextMeshProUGUI Symbol;
+            public TextMeshProUGUI Details;
+            public Texture2D Portrait;
+            public Texture2D Walk;
+            public EnemyUnit Unit;
+            public int Row;
+            public int Column;
+            public bool RowChanged;
             public bool Present;
 
-            public void Place(float width, float height)
+            private Vector2 previousPosition;
+            private Vector2 targetPosition;
+            private float moveUntil;
+            private Vector2 badgeOffset;
+            private float spriteSize;
+            private float badgeWidth;
+            private Vector2 currentPosition;
+
+            public void Initialize(int row, int column)
             {
-                Root.sizeDelta = new Vector2(width - 4, height - 4);
-                bool compact = width < 120;
-                float iconSize = Mathf.Min(compact ? 29 : 62, height - 4);
-                var iconRect = new Rect(1, 1, iconSize, iconSize);
-                PlaceRect(Icon.rectTransform, iconRect);
-                PlaceRect(Symbol.rectTransform, iconRect);
-                PlaceRect(Name.rectTransform, new Rect(iconSize + 5, 0, width - iconSize - 10, 18));
-                PlaceRect(Health.rectTransform, compact
-                    ? new Rect(iconSize + 5, 17, width - iconSize - 10, 18)
-                    : new Rect(iconSize + 5, 18, 58, 19));
-                PlaceRect(Badge.rectTransform, compact
-                    ? new Rect(width - 42, 0, 40, 16)
-                    : new Rect(iconSize + 62, 18, width - iconSize - 66, 19));
-                PlaceRect(Danger.rectTransform, new Rect(width - 40, height - 17, 38, 16));
+                Row = row;
+                Column = column;
+                moveUntil = 0;
+                Figure.gameObject.SetActive(true);
+                Status.gameObject.SetActive(true);
             }
 
-            public void Snap() => Root.anchoredPosition = new Vector2(Target.x, -Target.y);
+            public void Place(Rect tile, int count, int slot, float singleBadgeWidth)
+            {
+                previousPosition = currentPosition;
+                int slotsInRow = Mathf.Min(count, 2);
+                float separation = Mathf.Min(73f, tile.width * 0.52f);
+                int line = slot / slotsInRow;
+                int countInLine = Mathf.Min(slotsInRow, count - line * slotsInRow);
+                float slotOffset = (slot % slotsInRow - (countInLine - 1) * 0.5f);
+                targetPosition = new Vector2(tile.center.x + slotOffset * separation * 0.68f,
+                    tile.yMax - 1 - line * 18);
+                spriteSize = tile.width * (count == 1 ? 0.81f : 0.69f);
+                badgeWidth = count == 1 ? singleBadgeWidth : separation - 1;
+                badgeOffset = new Vector2(slotOffset * separation * 0.32f, -line * 5f);
+                if (!RowChanged && moveUntil <= 0)
+                    previousPosition = targetPosition;
+            }
+
+            public void StartMarch(float now)
+            {
+                if (!RowChanged)
+                    return;
+                moveUntil = now + MoveDuration;
+                RowChanged = false;
+                Animate(now);
+            }
+
+            public bool Contains(Vector2 point) => new Rect(currentPosition.x - spriteSize * 0.41f,
+                currentPosition.y - spriteSize * 0.78f, spriteSize * 0.82f, spriteSize * 0.78f + 22f).Contains(point);
 
             public void Animate(float now)
             {
-                if (MoveUntil <= 0)
-                    return;
-                float progress = Mathf.Clamp01(1f - (MoveUntil - now) / MoveDuration);
-                Vector2 position = Vector2.Lerp(Previous, Target, Mathf.SmoothStep(0f, 1f, progress));
-                Root.anchoredPosition = new Vector2(position.x, -position.y);
-                if (progress >= 1)
-                    MoveUntil = 0;
+                float march = moveUntil <= 0 ? 1f : Mathf.Clamp01(1f - (moveUntil - now) / MoveDuration);
+                if (march >= 1f)
+                    moveUntil = 0;
+                currentPosition = RowChanged ? previousPosition
+                    : Vector2.Lerp(previousPosition, targetPosition, Mathf.SmoothStep(0f, 1f, march));
+                float footFraction = Walk != null ? 0.875f : 0.91f;
+                Rect figure = new(currentPosition.x - spriteSize * 0.5f, currentPosition.y - spriteSize * footFraction,
+                    spriteSize, spriteSize);
+                var status = new Rect(currentPosition.x + badgeOffset.x - badgeWidth * 0.5f,
+                    currentPosition.y + badgeOffset.y - 4f, badgeWidth, 22f);
+                PlaceRect(Figure, figure);
+                PlaceRect(Status, status);
+                PlaceRect(Icon.rectTransform, new Rect(Vector2.zero, figure.size));
+                PlaceRect(Symbol.rectTransform, new Rect(Vector2.zero, figure.size));
+                PlaceRect(Badge.rectTransform, new Rect(Vector2.zero, status.size));
+                PlaceRect(Details.rectTransform, new Rect(Vector2.zero, status.size));
+
+                if (Walk != null)
+                {
+                    float frameWidth = 1f / EnemyFrameCount;
+                    int frame = Mathf.Min((int)(march * EnemyFrameCount), EnemyFrameCount - 1);
+                    if (moveUntil <= 0)
+                        frame = 0;
+                    Rect uv = new(frame * frameWidth, 0f, frameWidth, 1f);
+                    if (Icon.texture != Walk)
+                        Icon.texture = Walk;
+                    if (Icon.uvRect != uv)
+                        Icon.uvRect = uv;
+                }
+                else if (Icon.texture != Portrait || Icon.uvRect != new Rect(0f, 0f, 1f, 1f))
+                {
+                    Icon.texture = Portrait;
+                    Icon.uvRect = new Rect(0f, 0f, 1f, 1f);
+                }
             }
         }
-
-        private static readonly string[] EnemyShortNames = { "普", "快", "重" };
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,12 +8,12 @@ namespace MergeDefense
     public sealed partial class BattleHud
     {
         private const float MoveDuration = 0.28f;
-        private const string OpeningTip = "每回合可执行一次行动。点塔可查看攻击覆盖。";
+        private const string OpeningTip = "行动后，塔先攻击，敌军再推进";
         private readonly List<Effect> activeEffects = new();
         private readonly Stack<Effect> effectPool = new();
         private readonly AudioClip[] cues = new AudioClip[6];
         private AudioSource audioSource;
-        private Text soundLabel;
+        private TextMeshProUGUI soundLabel;
         private Image[] phaseSegments;
         private string stepSummary = OpeningTip;
         private int attacksThisTurn;
@@ -23,6 +24,9 @@ namespace MergeDefense
 
         private void ShowStep(BattleStep step)
         {
+            if (layout == null)
+                return;
+
             int stage = -1;
             switch (step.Kind)
             {
@@ -80,10 +84,7 @@ namespace MergeDefense
                     foreach (EnemyMove move in step.Moves)
                     {
                         if (enemies.TryGetValue(move.EnemyId, out EnemyView view))
-                        {
-                            view.MoveUntil = Time.unscaledTime + MoveDuration;
-                            view.Animate(Time.unscaledTime);
-                        }
+                            view.StartMarch(Time.unscaledTime);
                     }
                     if (step.Moves.Count > 0)
                         PlayCue(2, 0.32f);
@@ -98,12 +99,12 @@ namespace MergeDefense
                     foreach (EnemyMove move in step.Moves)
                     {
                         Rect lane = EnemyRect(move.FromRow, move.Column);
-                        float wallY = 0.776f * 900f;
+                        float wallY = ThreatY;
                         Pulse(new Rect(lane.center.x - lane.width * 0.45f, wallY - 13, lane.width * 0.90f, 25),
                             Coral, 0.37f);
                         FloatText(new Vector2(lane.center.x, wallY - 2), "突破", Coral, 0.39f);
                     }
-                    Pulse(new Rect(760, 723, 80, 54), Coral, 0.40f);
+                    Pulse(new Rect(28, 23, 265, 86), Coral, 0.40f);
                     PlayCue(4, 0.70f);
                     break;
 
@@ -125,7 +126,7 @@ namespace MergeDefense
                     break;
             }
             for (int i = 0; i < phaseSegments.Length; i++)
-                phaseSegments[i].color = i == stage ? i == 3 ? Coral : i == 0 ? Sky : MergeTile : Tile;
+                phaseSegments[i].color = i == stage ? i == 3 ? Coral : i == 0 ? Sky : Amber : Tile;
             feedbackLabel.text = stepSummary;
         }
 
@@ -170,8 +171,8 @@ namespace MergeDefense
                     Label = Label(root, "Damage", default, "", 17, color, Center, true)
                 };
                 Stretch(effect.Label.rectTransform);
-                var shadow = effect.Label.gameObject.AddComponent<Shadow>();
-                shadow.effectColor = Background;
+                effect.Label.outlineColor = Ink;
+                effect.Label.outlineWidth = 0.24f;
             }
             effect.Root.SetAsLastSibling();
             effect.Root.localRotation = Quaternion.identity;
@@ -246,8 +247,8 @@ namespace MergeDefense
         {
             muted = !muted;
             audioSource.mute = muted;
-            soundLabel.text = muted ? "音效关" : "音效开";
-            soundButton.targetGraphic.color = muted ? PanelFrame : Tile;
+            soundLabel.text = muted ? "音效 关" : "音效 开";
+            soundButton.targetGraphic.color = muted ? PanelFrame : Grid;
         }
 
         private void PlayCue(int index, float volume)
@@ -278,7 +279,7 @@ namespace MergeDefense
         {
             public RectTransform Root;
             public Image Graphic;
-            public Text Label;
+            public TextMeshProUGUI Label;
             public Color Color;
             public float InitialY;
             public float Started;
